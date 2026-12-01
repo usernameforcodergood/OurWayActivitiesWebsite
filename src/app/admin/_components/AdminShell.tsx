@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   LogOut,
   Megaphone,
+  Palette,
   Route,
   Mail,
   Menu,
@@ -34,6 +35,7 @@ const NAV = [
   { href: "/admin/journeys", label: t.nav.journeys, icon: Route },
   { href: "/admin/announcements", label: t.nav.announcements, icon: Megaphone },
   { href: "/admin/media", label: t.nav.media, icon: ImageIcon },
+  { href: "/admin/colours", label: t.nav.colours, icon: Palette }, // Colour Studio (temporary)
   { href: "/admin/settings", label: t.nav.settings, icon: Settings },
 ];
 

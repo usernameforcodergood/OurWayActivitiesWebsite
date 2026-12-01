@@ -12,6 +12,8 @@ import { ExperienceChoiceProvider } from "@/components/layout/ExperienceChoice";
 import { themeScript } from "@/lib/palette";
 import { Analytics } from "@/components/analytics/Analytics";
 import { localePath, routes } from "@/i18n/routes";
+import { ColourStudio } from "@/components/dev/colour-studio/ColourStudio"; // Colour Studio (temporary)
+import { colourStudioEnabled, colourStudioScript } from "@/components/dev/colour-studio/palettes"; // Colour Studio (temporary)
 import "../globals.css";
 
 const display = Noto_Serif_Display({
@@ -65,6 +67,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       suppressHydrationWarning
     >
       <body className="min-h-dvh">
+        {colourStudioEnabled && ( // Colour Studio (temporary): inline so it runs before the content paints
+          <script dangerouslySetInnerHTML={{ __html: colourStudioScript }} />
+        )}
         <Script id="motion-pref" strategy="beforeInteractive">
           {motionScript}
         </Script>
@@ -86,6 +91,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <Footer locale={locale} t={t} />
         </ExperienceChoiceProvider>
         <Analytics t={t.consent} privacyHref={localePath(locale, routes.privacy)} />
+        {colourStudioEnabled && <ColourStudio /> /* Colour Studio (temporary) */}
       </body>
     </html>
   );

@@ -1,0 +1,52 @@
+/* Colour Studio preview pill — TEMPORARY. Uses the site's role tokens, so it
+   takes on the palette being previewed. */
+
+/* Smooth swap back to the real colours: colour properties only, ~300ms. */
+html.studio-fade,
+html.studio-fade *,
+html.studio-fade *::before,
+html.studio-fade *::after {
+  transition-property: color, background-color, border-color, outline-color, fill, stroke, box-shadow,
+    text-decoration-color !important;
+  transition-duration: 260ms !important;
+  transition-timing-function: ease !important;
+}
+
+.colour-studio-pill {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 95;
+  display: flex;
+  max-width: calc(100vw - 2rem);
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--color-bone) 22%, transparent);
+  background: color-mix(in oklab, var(--color-ink) 90%, transparent);
+  padding: 0.4rem 0.4rem 0.4rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--color-bone);
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(10px);
+}
+.colour-studio-pill strong {
+  color: var(--color-turquoise);
+  font-weight: 600;
+}
+.colour-studio-pill button {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--color-fog);
+  transition: background-color 150ms, color 150ms;
+}
+.colour-studio-pill button:hover {
+  color: var(--color-bone);
+  background: color-mix(in oklab, var(--color-bone) 10%, transparent);
+}
