@@ -33,11 +33,10 @@ export default async function ActivitiesPage({ params }: PageProps<"/[locale]/ac
         eyebrow={a.hero.eyebrow}
         title={a.hero.title}
         lead={a.hero.lead}
-        image="roadPause"
         video={{
           // Ambient film from a OurWay hike on Kissavos, behind the title
-          src: "/videos/experiences-kissavos-1280.mp4",
-          mobileSrc: "/videos/experiences-kissavos-864.mp4",
+          src: "/videos/experiences-kissavos-1920.mp4",
+          mobileSrc: "/videos/experiences-kissavos-1280.mp4",
           poster: "/videos/experiences-kissavos-poster.jpg",
         }}
       />
