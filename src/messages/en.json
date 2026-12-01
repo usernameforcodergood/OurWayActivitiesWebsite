@@ -154,7 +154,7 @@
         },
         {
           "kicker": "People",
-          "title": "Encounters outlast photographs",
+          "title": "The people you get to know outlast photographs",
           "body": "The shepherd in the meadow, the family at the café on the square, the craftsman in his workshop. You don't just see the people of a place — you talk with them."
         },
         {
@@ -196,7 +196,7 @@
         {
           "kicker": "Arrive",
           "title": "Leave the noise behind",
-          "body": "The road narrows, the landscape opens. Somewhere around here, your own pace starts to change."
+          "body": "The road narrows, the landscape opens and every step brings you closer to what truly matters."
         },
         {
           "kicker": "Look",
@@ -206,31 +206,37 @@
         {
           "kicker": "Meet",
           "title": "Get to know the people",
-          "body": "Hear the stories, learn the customs, share a table. The place starts to have faces."
+          "body": "Hear the stories, learn the customs, share a table. The place comes alive."
         },
         {
           "kicker": "Keep",
-          "title": "Leave differently than you came",
-          "body": "Not only with photographs, but with a real connection to a place."
+          "title": "Leave with something more",
+          "body": "It is not only the places you discover, but the people, the moments and, more broadly, the memories that stay with you."
         }
       ]
     },
     "discover": {
       "label": "Explore",
       "title": "Where would you like to begin?",
-      "tiles": {
-        "activities": {
-          "title": "Excursions",
-          "body": "What we're preparing and how it will feel."
-        },
-        "tailorMade": {
-          "title": "Your own experience",
-          "body": "Design something made to measure, with us."
-        },
-        "gallery": {
-          "title": "Gallery",
-          "body": "Images from the world of OurWay."
-        }
+      "excursions": {
+        "label": "Excursions",
+        "tagline": "We plan the route. You get to know the place.",
+        "title": "Experiences that begin with a place",
+        "body": "OurWay excursions are built around somewhere specific: its nature, its people, whatever makes it unlike anywhere else.",
+        "points": [
+          "Day trips, two-day trips and packages",
+          "Dates and availability for every excursion",
+          "What you need to know: duration, difficulty, what is included"
+        ],
+        "cta": "See the excursions"
+      },
+      "gallery": {
+        "label": "Gallery",
+        "tagline": "Landscapes, villages, people, traditions.",
+        "title": "Glimpses of our world",
+        "body": "Photographs from OurWay trips and experiences: what we saw, what we lived and what inspires us.",
+        "cta": "View the gallery",
+        "show": "Show larger: {alt}"
       }
     },
     "cta": {

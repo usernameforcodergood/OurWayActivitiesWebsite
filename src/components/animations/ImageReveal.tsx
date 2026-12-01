@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { media, type MediaKey } from "@/content/media";
 import type { Locale } from "@/i18n/config";
@@ -86,6 +86,17 @@ export function ImageReveal({
     { scope: frame, dependencies: [direction, parallax] },
   );
 
+  // When `image` changes after mount, the old photo stays underneath and the
+  // new one fades in over it once loaded (no flash of the bg while loading).
+  const [shown, setShown] = useState(item.src);
+  const [under, setUnder] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState<string | null>(null);
+  if (shown !== item.src) {
+    setUnder(shown);
+    setShown(item.src);
+  }
+  const swapping = under !== null && loaded !== item.src;
+
   return (
     <div ref={frame} className={cn("relative overflow-hidden bg-moss", className)}>
       <div
@@ -93,13 +104,22 @@ export function ImageReveal({
         className="absolute inset-0 will-change-transform"
         style={parallax ? { top: `-${parallax}%`, bottom: `-${parallax}%` } : undefined}
       >
+        {under && (
+          <Image src={under} alt="" aria-hidden fill sizes={sizes} className={cn("object-cover", imgClassName)} />
+        )}
         <Image
+          key={item.src}
           src={item.src}
           alt={decorative ? "" : item.alt}
           fill
           sizes={sizes}
           priority={priority}
-          className={cn("object-cover", imgClassName)}
+          onLoad={() => setLoaded(item.src)}
+          className={cn(
+            "object-cover transition-opacity duration-700 ease-out motion-reduce:transition-none",
+            swapping ? "opacity-0" : "opacity-100",
+            imgClassName,
+          )}
         />
       </div>
     </div>
