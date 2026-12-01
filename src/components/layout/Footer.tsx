@@ -117,7 +117,18 @@ export async function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
               {f.privacy}
             </Link>
             <ConsentSettingsButton label={f.cookieSettings} className="inline-flex min-h-10 items-center hover:text-bone" />
-            <span>{f.photoCredit}</span>
+            {/* Site credit: links to the developer's own website. */}
+            <span className="inline-flex min-h-10 items-center gap-1">
+              {f.madeBy}
+              <a
+                href="https://nikolaos-chantziaras.vercel.app"
+                target="_blank"
+                rel="noopener"
+                className="underline decoration-bone/30 underline-offset-4 transition-colors hover:text-bone hover:decoration-bone"
+              >
+                Chantziaras
+              </a>
+            </span>
             <BackToTop label={f.backToTop} />
           </div>
         </div>
