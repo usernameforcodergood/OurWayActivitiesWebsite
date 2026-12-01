@@ -135,3 +135,122 @@ function trailPath(w: number, h: number, fromX: number, toX: number) {
     `C ${r(mx + tx)} ${r(my + ty)}, ${r(x1)} ${r(top + H * 0.62)}, ${r(x1)} ${r(top + H)}`,
   ].join(" ");
 }
+
+/**
+ * Where the trail begins: an "X marks the spot" in the empty space beside the
+ * chapter title, and the first stretch of dashed trail arcing down from it to
+ * the bottom edge, where it arrives straight down above the first panel's
+ * text. Fills its (absolutely positioned) box; the X sits at `mark` and the
+ * trail ends at `end`, both as fractions of the box. The X pops in, then the
+ * trail draws itself down while scrolling; with reduced motion both are there.
+ */
+export function TrailStart({
+  mark = [0.82, 0.3],
+  end = 0.36,
+  className,
+}: {
+  mark?: [number, number];
+  /** Where the trail meets the bottom edge (fraction of the width). */
+  end?: number;
+  className?: string;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const reveal = useRef<SVGPathElement>(null);
+  const cross = useRef<SVGGElement>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const maskId = `trail-start-${useId().replace(/:/g, "")}`;
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => {
+      const { width, height } = el.getBoundingClientRect();
+      const next = { w: Math.round(width), h: Math.round(height) };
+      setSize((s) => (s && s.w === next.w && s.h === next.h ? s : next));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const arm = 16; // half the X's width
+  const geo = size
+    ? (() => {
+        const mx = size.w * mark[0];
+        const my = size.h * mark[1];
+        const ex = size.w * end;
+        const ey = size.h;
+        // Leave the X towards the left, a little below it, then bend down into a vertical arrival.
+        const sx = mx - arm * 2.2;
+        const sy = my + arm * 0.6;
+        const dx = sx - ex;
+        const dy = ey - sy;
+        const r = (n: number) => Math.round(n * 10) / 10;
+        const d = `M ${r(sx)} ${r(sy)} C ${r(sx - dx * 0.5)} ${r(sy + dy * 0.02)}, ${r(ex)} ${r(sy + dy * 0.3)}, ${r(ex)} ${r(ey)}`;
+        return { mx, my, d };
+      })()
+    : null;
+
+  useGSAP(
+    () => {
+      const path = reveal.current;
+      if (!path || !geo) return;
+      const len = path.getTotalLength();
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        gsap.from(cross.current, {
+          scale: 0,
+          rotate: -45,
+          transformOrigin: "50% 50%",
+          duration: 0.9,
+          ease: "back.out(2)",
+          scrollTrigger: { trigger: box.current, start: "top 75%", toggleActions: "play none none none" },
+        });
+        gsap.fromTo(
+          path,
+          { strokeDasharray: len, strokeDashoffset: len },
+          {
+            strokeDashoffset: 0,
+            ease: "none",
+            scrollTrigger: { trigger: box.current, start: "top 65%", end: "bottom 60%", scrub: 0.6 },
+          },
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: box, dependencies: [geo?.d] },
+  );
+
+  return (
+    <div ref={box} aria-hidden className={cn("pointer-events-none", className)}>
+      {size && geo && (
+        <svg
+          width={size.w}
+          height={size.h}
+          viewBox={`0 0 ${size.w} ${size.h}`}
+          fill="none"
+          className="absolute inset-0 overflow-visible"
+        >
+          <defs>
+            <mask id={maskId} maskUnits="userSpaceOnUse" x={-20} y={-20} width={size.w + 40} height={size.h + 40}>
+              <path ref={reveal} d={geo.d} stroke="white" strokeWidth={12} strokeLinecap="round" />
+            </mask>
+          </defs>
+          <path
+            d={geo.d}
+            mask={`url(#${maskId})`}
+            style={{ stroke: TRAIL_COLOR }}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeDasharray="9 11"
+          />
+          <g ref={cross} style={{ stroke: TRAIL_COLOR }} strokeWidth={3.5} strokeLinecap="round">
+            <path d={`M ${geo.mx - arm} ${geo.my - arm} L ${geo.mx + arm} ${geo.my + arm}`} />
+            <path d={`M ${geo.mx + arm} ${geo.my - arm} L ${geo.mx - arm} ${geo.my + arm}`} />
+          </g>
+        </svg>
+      )}
+    </div>
+  );
+}

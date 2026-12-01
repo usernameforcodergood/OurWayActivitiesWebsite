@@ -7,7 +7,7 @@ import { SectionTitle, type Surface } from "@/components/ui/SectionTitle";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ExplorePanel } from "./ExplorePanel";
 import { GalleryPanel } from "./GalleryPanel";
-import { TrailConnector } from "./TrailConnector";
+import { TrailConnector, TrailStart } from "./TrailConnector";
 
 /**
  * Between two panels: a block of its own with one stretch of the dashed trail.
@@ -38,7 +38,9 @@ export function DiscoverSection({
   const tm = t.private;
   return (
     <section aria-labelledby="discover-title" data-surface={surface} className="relative bg-ink text-bone">
-      <div className="container-x pt-[var(--section-y)] pb-16 md:pb-24">
+      <div className="container-x relative pt-[var(--section-y)] pb-16 md:pb-24">
+        {/* Where the trail begins (lg+): an X beside the title, arcing down to the Tailor-Made text. */}
+        <TrailStart className="absolute inset-y-0 right-0 hidden w-1/2 lg:block" />
         <SectionLabel size="lg" className="text-fog">{d.label}</SectionLabel>
         <SectionTitle id="discover-title" className="mt-8">
           {d.title}
