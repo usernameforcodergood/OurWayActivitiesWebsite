@@ -292,7 +292,9 @@ export function Navbar({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
                 groupLabel={t.languageGroup}
                 switchLabel={t.switchLanguage}
                 className="text-bone"
-                onNavigate={close}
+                // Like the menu links: keep the menu up until the translated page
+                // is in place, then wipe it away (closes on the route change).
+                onNavigate={() => setLeaving(true)}
               />
               <Button
                 type="button"
