@@ -1,9 +1,11 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { clientIpFromHeaders, rateLimited } from "@/lib/rate-limit";
 import { requireAdmin } from "@/lib/auth";
 import { PASSWORD_MIN_LENGTH } from "../_lib/auth-strings";
 
@@ -31,6 +33,11 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
   });
   const email = String(formData.get("email") ?? "");
   if (!parsed.success) return { error: "invalid", email };
+
+  // Supabase limits sign-ins per IP, but these calls come from the server, so it
+  // sees the server's IP: without a limit here, one person guessing passwords
+  // could lock every admin out. Best effort (per serverless instance).
+  if (rateLimited(`login:${clientIpFromHeaders(await headers())}`, 10, 15 * 60 * 1000)) return { error: "rateLimited", email };
 
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.signInWithPassword({

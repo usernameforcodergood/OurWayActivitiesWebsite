@@ -105,7 +105,9 @@ const fullName = z
   .refine((v) => {
     const n = splitFullName(v);
     return Boolean(n && n.first.length <= 80 && n.last.length <= 80);
-  }, "fullName");
+  }, "fullName")
+  // Names never contain links; the name is repeated in the visitor's receipt email.
+  .refine((v) => !/https?:|www\.|\/\//i.test(v), "fullName");
 
 /**
  * Both experience-page forms (stored in public.bookings):

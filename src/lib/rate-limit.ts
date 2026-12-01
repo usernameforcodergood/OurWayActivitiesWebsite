@@ -16,9 +16,14 @@ export function rateLimited(key: string, max: number, windowMs: number): boolean
 
 /** Netlify's own header first (set by its edge, cannot be spoofed by the client). */
 export function clientIp(request: Request): string {
+  return clientIpFromHeaders(request.headers);
+}
+
+/** Same, for server actions, which get headers() rather than a Request. */
+export function clientIpFromHeaders(headers: Headers): string {
   return (
-    request.headers.get("x-nf-client-connection-ip")?.trim() ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headers.get("x-nf-client-connection-ip")?.trim() ||
+    headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     "unknown"
   );
 }

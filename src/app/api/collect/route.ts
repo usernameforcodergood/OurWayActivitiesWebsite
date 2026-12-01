@@ -141,8 +141,11 @@ export async function POST(request: NextRequest) {
 
   // Store after responding: the visitor never waits for the database.
   after(async () => {
-    const { error } = await db.rpc("analytics_ingest", { p: body });
+    // Capped: stops recording once analytics reaches its size budget (migration 0016),
+    // so a flood of fake events can never fill the database the booking forms need.
+    const { data, error } = await db.rpc("analytics_ingest_capped", { p: body });
     if (error) console.error("[analytics] ingest failed:", error.code, error.message);
+    else if ((data as { error?: string } | null)?.error === "capacity") console.error("[analytics] size budget reached: events are not being recorded");
   });
   return done();
 }
