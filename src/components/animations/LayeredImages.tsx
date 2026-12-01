@@ -63,8 +63,8 @@ export function LayeredImages({ locale, primary, secondary, tertiary, children }
             {img(primary, "(min-width: 768px) 45vw, 90vw")}
           </div>
         </div>
-        <div data-depth="2" className="absolute -left-2 top-[46%] w-[46%] md:-left-[18%] md:top-[52%] md:w-[44%]">
-          <div data-layer className="relative aspect-square overflow-hidden border-[6px] border-stone bg-moss md:border-8">
+        <div data-depth="2" className="absolute -left-2 top-[46%] w-[46%] md:-left-[4%] md:top-[52%] md:w-[44%]">
+          <div data-layer className="relative aspect-square overflow-hidden border-[6px] border-ink bg-moss md:border-8">
             {img(secondary, "(min-width: 768px) 25vw, 45vw")}
           </div>
         </div>

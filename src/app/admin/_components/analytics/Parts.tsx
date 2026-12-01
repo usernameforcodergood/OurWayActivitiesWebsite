@@ -133,7 +133,8 @@ export function BarList({ rows, valueLabel, empty }: { rows: { key: string; labe
   );
 }
 
-const PALETTE = ["#104447", "#20afc0", "#3db99f", "#77cebc", "#3e5456", "#a6b8b6", "#c99a3b"];
+// Chart series colours — Tropical Expedition (theme.css): deep teal, turquoise, mango, mint teal, bark, dark mango, light mint.
+const PALETTE = ["#133f43", "#21b0c5", "#f2b36b", "#3cbc9f", "#485f5e", "#88643c", "#6ec5b6"];
 
 /** Donut with a legend; values are shares of the total. */
 export function Donut({ rows, center }: { rows: { key: string; label: string; value: number }[]; center?: string }) {
@@ -147,7 +148,7 @@ export function Donut({ rows, center }: { rows: { key: string; label: string; va
     <div className="@container">
     <div className="flex flex-col items-center gap-5 @md:flex-row @md:items-center">
       <svg viewBox="0 0 120 120" className="size-36 shrink-0 -rotate-90" role="img" aria-label={rows.map((x) => `${x.label}: ${fmtPct(x.value / total)}`).join(", ")}>
-        <circle cx="60" cy="60" r={r} fill="none" stroke="rgb(11 23 24 / 0.06)" strokeWidth="16" />
+        <circle cx="60" cy="60" r={r} fill="none" stroke="rgb(6 24 25 / 0.06)" strokeWidth="16" />
         {rows.map((row, i) => {
           const len = (row.value / total) * c;
           return (

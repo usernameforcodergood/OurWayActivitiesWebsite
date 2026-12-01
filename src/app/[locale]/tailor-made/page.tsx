@@ -37,7 +37,8 @@ export default async function TailorMadePage({ params }: PageProps<"/[locale]/ta
         eyebrow={p.hero.eyebrow}
         title={p.hero.title}
         lead={p.hero.lead}
-        image="ridgeAutumn"
+        image="owEverest"
+        imagePosition="object-[50%_76%]"
         actions={<ButtonLink href="#plan">{p.hero.cta}</ButtonLink>}
       />
 
@@ -73,7 +74,7 @@ export default async function TailorMadePage({ params }: PageProps<"/[locale]/ta
       </section>
 
       {/* Not just hiking */}
-      <section aria-labelledby="kinds-title" className="relative overflow-hidden bg-moss text-bone">
+      <section aria-labelledby="kinds-title" data-tone="cinematic" className="relative overflow-hidden bg-moss text-bone">
         <div className="grid md:grid-cols-12">
           <div className="section-y container-x flex flex-col justify-center md:order-1 md:col-span-7 md:pr-14 lg:pr-20">
             <SectionLabel className="text-mint">{p.kinds.label}</SectionLabel>

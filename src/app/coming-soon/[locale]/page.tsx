@@ -45,7 +45,7 @@ export default async function ComingSoonPage({ params }: PageProps<"/coming-soon
           mobileSrc="/videos/experiences-kissavos-1280.mp4"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/35 to-ink/90" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(11,23,24,0.55)_75%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(6,24,25,0.55)_75%)]" />
       </div>
 
       {/* Top bar: logo + language switch (same GR / EN pattern as the site). */}

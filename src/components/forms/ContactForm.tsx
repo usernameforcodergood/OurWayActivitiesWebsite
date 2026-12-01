@@ -219,7 +219,7 @@ export function ContactForm({ locale, t, privacyHref }: Props) {
             . <span aria-hidden className="text-deep-teal">*</span>
           </label>
         </div>
-        <p id="contact-consent-error" role={errors.consent ? "alert" : undefined} className={errors.consent ? "mt-2 text-sm text-[#9a3b1f]" : "sr-only"}>
+        <p id="contact-consent-error" role={errors.consent ? "alert" : undefined} className={errors.consent ? "mt-2 text-sm text-error" : "sr-only"}>
           {msg(errors.consent?.message)}
         </p>
       </div>
@@ -235,8 +235,8 @@ export function ContactForm({ locale, t, privacyHref }: Props) {
             exit={{ opacity: 0, height: 0 }}
             className="mt-8 overflow-hidden outline-none"
           >
-            <div className="flex gap-3 border-l-2 border-[#9a3b1f] bg-[#9a3b1f]/[0.06] p-4 text-sm text-ink">
-              <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-[#9a3b1f]" />
+            <div className="flex gap-3 border-l-2 border-error bg-error/[0.06] p-4 text-sm text-ink">
+              <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-error" />
               <div>
                 <p className="font-semibold">{t.errorTitle}</p>
                 <p className="mt-1 text-bark">{t.errors[status.code]}</p>

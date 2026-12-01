@@ -9,6 +9,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { ExperienceChoiceProvider } from "@/components/layout/ExperienceChoice";
+import { themeScript } from "@/lib/palette";
 import { Analytics } from "@/components/analytics/Analytics";
 import { localePath, routes } from "@/i18n/routes";
 import "../globals.css";
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0b1718",
+  themeColor: "#0b2b2e", // --color-charcoal (dark mode is always the default)
   colorScheme: "dark",
 };
 
@@ -60,14 +61,19 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getDictionary(locale);
 
   return (
-    <html lang={localeMeta[locale].htmlLang} className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang={localeMeta[locale].htmlLang} className={`${display.variable} ${sans.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh">
         <Script id="motion-pref" strategy="beforeInteractive">
           {motionScript}
         </Script>
+        {/* Inline (not next/script) so light mode is set before the content paints —
+            beforeInteractive lands after the content, causing a dark-to-light fade on load. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a
           href="#main"
-          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-turquoise px-5 py-3 text-sm font-semibold text-ink transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-cta px-5 py-3 text-sm font-semibold text-on-cta transition-transform focus:translate-y-0"
         >
           {t.nav.skip}
         </a>

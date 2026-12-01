@@ -27,7 +27,7 @@
 @utility admin-input {
   width: 100%;
   border-radius: 0.5rem;
-  border: 1px solid rgb(11 23 24 / 0.18);
+  border: 1px solid color-mix(in oklab, var(--color-near-black) 18%, transparent);
   background: white;
   padding: 0.6rem 0.75rem;
   font-size: 0.95rem;
@@ -36,7 +36,7 @@
   &:focus {
     outline: none;
     border-color: var(--color-turquoise);
-    box-shadow: 0 0 0 3px rgb(32 175 192 / 0.2);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-cta) 20%, transparent);
   }
   &[aria-invalid="true"] {
     border-color: #b42318;
@@ -45,13 +45,13 @@
 
 @utility admin-card {
   border-radius: 0.875rem;
-  border: 1px solid rgb(11 23 24 / 0.08);
+  border: 1px solid color-mix(in oklab, var(--color-near-black) 8%, transparent);
   background: white;
-  box-shadow: 0 1px 2px rgb(11 23 24 / 0.04);
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--color-near-black) 4%, transparent);
 }
 
 dialog::backdrop {
-  background: rgb(11 23 24 / 0.45);
+  background: color-mix(in oklab, var(--color-near-black) 45%, transparent);
 }
 
 /* Rich text editor surface (RichTextEditor.tsx) — light version of .rich-text */
@@ -59,12 +59,12 @@ dialog::backdrop {
   --rt-heading: var(--color-ink);
   --rt-strong: var(--color-ink);
   --rt-accent: var(--color-deep-teal);
-  --rt-rule: rgb(11 23 24 / 0.18);
+  --rt-rule: color-mix(in oklab, var(--color-near-black) 18%, transparent);
   min-height: 20rem;
   padding: 1rem 1.125rem 1.5rem;
   font-size: 1rem;
   line-height: 1.6;
-  color: rgb(11 23 24 / 0.88);
+  color: color-mix(in oklab, var(--color-near-black) 88%, transparent);
   outline: none;
   cursor: text;
 }
@@ -78,12 +78,12 @@ dialog::backdrop {
   content: attr(data-placeholder);
   float: left;
   height: 0;
-  color: rgb(62 84 86 / 0.6);
+  color: color-mix(in oklab, var(--color-bark) 60%, transparent);
   pointer-events: none;
 }
 .rte .rte-content hr.ProseMirror-selectednode {
   border-top-color: var(--color-turquoise);
-  outline: 2px solid rgb(32 175 192 / 0.25);
+  outline: 2px solid color-mix(in oklab, var(--color-cta) 25%, transparent);
   outline-offset: 4px;
 }
 .rte .rte-content a {

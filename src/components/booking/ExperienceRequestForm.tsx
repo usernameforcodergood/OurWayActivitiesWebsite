@@ -277,7 +277,7 @@ export function ExperienceRequestForm({ excursion, locale, t, privacyHref, previ
                 </p>
               )}
               {load.kind === "error" && (
-                <div role="alert" className="text-sm text-[#9a3b1f]">
+                <div role="alert" className="text-sm text-error">
                   {t.availabilityError}{" "}
                   <button type="button" className="underline underline-offset-4" onClick={() => void refresh()}>
                     {t.retry}
@@ -328,7 +328,7 @@ export function ExperienceRequestForm({ excursion, locale, t, privacyHref, previ
                   );
                 })}
               </div>
-              <p id={`${idPrefix}-departureId-error`} role={errors.departureId ? "alert" : undefined} className={errors.departureId ? "mt-2 text-sm text-[#9a3b1f]" : "sr-only"}>
+              <p id={`${idPrefix}-departureId-error`} role={errors.departureId ? "alert" : undefined} className={errors.departureId ? "mt-2 text-sm text-error" : "sr-only"}>
                 {msg(errors.departureId?.message)}
               </p>
             </fieldset>
@@ -417,13 +417,13 @@ export function ExperienceRequestForm({ excursion, locale, t, privacyHref, previ
               . <span aria-hidden className="text-deep-teal">*</span>
             </label>
           </div>
-          <p id={`${idPrefix}-consent-error`} role={errors.consent ? "alert" : undefined} className={errors.consent ? "mt-2 text-sm text-[#9a3b1f]" : "sr-only"}>
+          <p id={`${idPrefix}-consent-error`} role={errors.consent ? "alert" : undefined} className={errors.consent ? "mt-2 text-sm text-error" : "sr-only"}>
             {msg(errors.consent?.message)}
           </p>
 
           {status.kind === "error" && (
-            <div ref={statusRef} tabIndex={-1} role="alert" className="mt-6 flex gap-3 border-l-2 border-[#9a3b1f] bg-[#9a3b1f]/[0.06] p-4 text-sm outline-none">
-              <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-[#9a3b1f]" />
+            <div ref={statusRef} tabIndex={-1} role="alert" className="mt-6 flex gap-3 border-l-2 border-error bg-error/[0.06] p-4 text-sm outline-none">
+              <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-error" />
               <div>
                 <p className="font-semibold">{f.errorTitle}</p>
                 <p className="mt-1 text-bark">{errorText(status)}</p>

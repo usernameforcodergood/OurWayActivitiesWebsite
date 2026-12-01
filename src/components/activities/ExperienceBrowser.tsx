@@ -66,7 +66,7 @@ export function ExperienceBrowser({
   const chip = (active: boolean) =>
     cn(
       "min-h-11 rounded-full px-5 text-sm font-semibold ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise",
-      active ? "bg-turquoise text-ink ring-turquoise" : "text-bone/85 ring-bone/25 hover:bg-bone/10 hover:text-bone",
+      active ? "bg-cta text-on-cta ring-cta" : "text-bone/85 ring-bone/25 hover:bg-bone/10 hover:text-bone",
     );
 
   return (

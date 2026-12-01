@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Light mode ("Mist & Forest") — <html data-palette="light">.
+   Without the attribute the site renders dark mode: the original cinematic
+   palette from theme.css. The mode is chosen in src/lib/palette.ts (device
+   setting, or the navbar toggle).
+
+   How it works: Tailwind v4 utilities read colours through CSS variables, so
+   re-declaring a variable on an ancestor recolours everything inside it.
+   Inside <main>, the dark "ink" sections are re-pointed to light surfaces and
+   "bone" (text on dark) to dark text. Areas that stay cinematic in both modes
+   — photo heroes, page headers, image overlays, brand panels — carry
+   data-tone="cinematic" and get the dark values back. Light (.on-light)
+   areas keep dark-on-light. Secondary sections (bg-forest) become deep-teal
+   story panels.
+
+   Every colour value is defined once, in theme.css; this file only re-points
+   the role tokens (ink, bone, turquoise, ...) per area.
+   ========================================================================== */
+
+/* The original dark values, restored wherever the cinematic look must stay. */
+html[data-palette="light"] [data-tone="cinematic"],
+html[data-palette="light"] main .on-light [data-tone="cinematic"] {
+  --color-ink: var(--color-charcoal);
+  --color-forest: var(--color-graphite);
+  --color-bone: var(--color-off-white);
+  --color-fog: var(--color-slate-mist);
+  --color-turquoise: var(--color-logo-turquoise);
+  --color-mint: var(--color-logo-mint);
+}
+
+/* Light cards/forms inside a recoloured section: dark text on light, as before. */
+html[data-palette="light"] main .on-light {
+  --color-ink: var(--color-charcoal);
+  --color-bone: var(--color-off-white);
+  --color-fog: var(--color-slate-mist);
+  --color-turquoise: var(--color-logo-turquoise);
+  --color-mint: var(--color-logo-mint);
+}
+
+html[data-palette="light"] {
+  --color-stone: var(--color-white);
+  --color-limestone: var(--color-white);
+}
+
+/* Content, plus the navbar once it leaves a cinematic hero (or on pages without one). */
+html[data-palette="light"] main,
+html[data-palette="light"] header[data-scrolled],
+html[data-palette="light"] body:not(:has([data-hero])) header {
+  --color-ink: var(--color-light-page);
+  --color-forest: var(--color-light-card);
+  --color-bone: var(--color-light-text);
+  --color-fog: var(--color-light-muted);
+  --color-turquoise: var(--color-turquoise-deep);
+  --color-mint: var(--color-mint-deep);
+}
+
+/* Secondary dark sections become deep-teal brand panels. */
+html[data-palette="light"] main section.bg-forest {
+  --color-forest: var(--color-deep-teal);
+  --color-ink: var(--color-deep-teal);
+  --color-bone: var(--color-off-white);
+  --color-fog: var(--color-slate-mist); /* 6.1:1 on deep teal */
+  --color-turquoise: var(--color-turquoise-soft);
+  --color-mint: var(--color-lichen);
+}
+
+/* Footer: deep-teal brand band. */
+html[data-palette="light"] footer {
+  --color-ink: var(--color-deep-teal);
+  --color-turquoise: var(--color-turquoise-soft); /* 6.5:1 on deep teal */
+  --color-mint: var(--color-lichen); /* 6.7:1 on deep teal */
+}
+
+/* Native controls (inputs, scrollbars) follow the surface they sit on. */
+html[data-palette="light"] main {
+  color-scheme: light;
+}
+html[data-palette="light"] main [data-tone="cinematic"] {
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Homepage rhythm: sections alternate the primary background (lagoon night,
+   --color-ink) and white. Sections are written in the dark roles; a section
+   with data-surface="white" re-points them to dark-on-white, using the same
+   text pairs as the light (.on-light) sections. Works in both modes: a
+   declaration on the section itself beats the values it would inherit from
+   <main>. Photo overlays inside (data-tone="cinematic") keep the dark values.
+   ========================================================================== */
+[data-surface="white"] {
+  --color-ink: var(--color-white);
+  --color-forest: var(--color-light-card);
+  --color-bone: var(--color-charcoal); /* 15:1 on white */
+  --color-fog: var(--color-bark); /* 6:1+ on white */
+  --color-turquoise: var(--color-turquoise-deep);
+  --color-mint: var(--color-mint-deep);
+  color-scheme: light;
+}
+[data-surface="white"] [data-tone="cinematic"] {
+  --color-ink: var(--color-charcoal);
+  --color-forest: var(--color-graphite);
+  --color-bone: var(--color-off-white);
+  --color-fog: var(--color-slate-mist);
+  --color-turquoise: var(--color-logo-turquoise);
+  --color-mint: var(--color-logo-mint);
+  color-scheme: dark;
+}

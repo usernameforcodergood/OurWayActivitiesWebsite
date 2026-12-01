@@ -11,13 +11,15 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { getLenis } from "./SmoothScroll";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useExperienceChoice } from "./ExperienceChoice";
 import { cn, pad } from "@/lib/utils";
 
 type NavKey = "home" | "activities" | "tailorMade" | "gallery" | "contact";
 /**
  * Main navigation, in order — the same on desktop and in the mobile menu.
- * Philosophy and News are not listed here; their pages stay (footer links).
+ * News is not listed here; its page stays (footer link). The philosophy lives
+ * on the homepage (#philosophy).
  */
 const NAV_ITEMS: NavKey[] = ["home", "activities", "tailorMade", "gallery", "contact"];
 
@@ -32,6 +34,7 @@ export function Navbar({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const backdrop = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const choice = useExperienceChoice();
 
@@ -39,15 +42,22 @@ export function Navbar({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
   // hero is left behind, hide while scrolling down, reveal when scrolling up.
   useEffect(() => {
     let lastY = window.scrollY;
+    // Distance travelled in the current direction; flips only after a real move,
+    // so small wheel jitters don't toggle the header back and forth.
+    let travel = 0;
     let ticking = false;
     const update = () => {
       const y = window.scrollY;
       const delta = y - lastY;
-      setScrolled(y > 40);
-      // Direction-based: smooth-scroll easing produces tiny same-direction deltas,
-      // so any downward movement keeps it hidden; any upward movement reveals it.
-      if (y < 480 || delta < -0.5) setHidden(false);
-      else if (delta > 0.5) setHidden(true);
+      // The backdrop follows the scroll position itself (0 → 1 over the first
+      // ~140px), so there is no moment where it switches on — it just fills in.
+      const p = Math.min(Math.max((y - 8) / 140, 0), 1);
+      backdrop.current?.style.setProperty("opacity", String(p));
+      // Palette flip (light mode text colours) at the midpoint, with hysteresis.
+      setScrolled((s) => (s ? p > 0.4 : p > 0.6));
+      if (delta !== 0) travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+      if (y < 480 || travel < -12) setHidden(false);
+      else if (travel > 24) setHidden(true);
       lastY = y;
       ticking = false;
     };
@@ -143,13 +153,22 @@ export function Navbar({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
   return (
     <>
       <header
+        data-scrolled={scrolled && !open ? "" : undefined}
         className={cn(
-          // Background fades fast so text never shows through the logo; the slide stays slow.
-          "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-[700ms,250ms,250ms] ease-out-expo",
-          scrolled && !open ? "border-b border-bone/10 bg-ink/80 backdrop-blur-md" : "border-b border-transparent",
+          // Gentle out-quint slide; the backdrop below is driven by scroll position.
+          "fixed inset-x-0 top-0 z-50 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
           hidden && !open ? "-translate-y-full" : "translate-y-0",
         )}
       >
+        <div
+          ref={backdrop}
+          aria-hidden
+          style={{ opacity: 0 }}
+          className={cn(
+            "pointer-events-none absolute inset-0 -z-10 border-b border-bone/10 bg-ink/80 backdrop-blur-md transition-[background-color,border-color] duration-500",
+            open && "!opacity-0",
+          )}
+        />
         <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link
             href={localePath(locale)}
@@ -189,6 +208,7 @@ export function Navbar({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
               switchLabel={t.switchLanguage}
               className="text-bone"
             />
+            <ThemeToggle toLight={t.themeToLight} toDark={t.themeToDark} />
             <div className="hidden sm:block">
               <Button type="button" aria-haspopup="dialog" onClick={choice.open} className="!min-h-11 !px-5 !py-2.5 !text-sm">
                 {t.inquire}

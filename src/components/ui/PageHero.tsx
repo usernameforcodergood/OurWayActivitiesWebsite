@@ -16,6 +16,8 @@ type Props = {
   image?: MediaKey | CmsImage | null;
   /** Optional call to action under the lead. */
   actions?: ReactNode;
+  /** Focus point for the cropped image, e.g. "object-[50%_62%]" (portrait photos in the wide frame). */
+  imagePosition?: string;
   /** Optional ambient film playing behind the title block (from the very top of the page). */
   video?: BackgroundVideoSource;
 };
@@ -23,7 +25,7 @@ type Props = {
 const topPadding = "pt-[calc(var(--header-h)+clamp(3rem,10vw,8rem))]";
 
 /** Shared opening for inner pages: editorial title, lead, wide image reveal. */
-export function PageHero({ locale, eyebrow, title, lead, image, actions, video }: Props) {
+export function PageHero({ locale, eyebrow, title, lead, image, actions, video, imagePosition }: Props) {
   const intro = (
     <div className="container-x grid gap-10 md:grid-cols-12 md:items-end">
       <div className="md:col-span-8">
@@ -42,7 +44,7 @@ export function PageHero({ locale, eyebrow, title, lead, image, actions, video }
   );
 
   return (
-    <section className={cn("bg-ink text-bone", !video && topPadding)}>
+    <section data-tone="cinematic" data-hero className={cn("bg-ink text-bone", !video && topPadding)}>
       {video ? (
         // The film fills the title area; its bottom gradient ends in solid ink,
         // so the image below sits on the same ink as before.
@@ -63,6 +65,7 @@ export function PageHero({ locale, eyebrow, title, lead, image, actions, video }
             direction="up"
             parallax={10}
             className="aspect-[4/3] md:aspect-[21/9]"
+            imgClassName={imagePosition}
           />
         </div>
       )}

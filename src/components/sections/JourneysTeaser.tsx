@@ -5,21 +5,21 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath, routes } from "@/i18n/routes";
 import type { PublicJourney } from "@/lib/cms/types";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { TextReveal } from "@/components/animations/TextReveal";
+import { SectionTitle, type Surface } from "@/components/ui/SectionTitle";
 import { JourneyCard } from "@/components/journeys/JourneyCard";
 
 /** Homepage: the latest trips that really took place. Renders nothing until one is published. */
-export function JourneysTeaser({ items, locale, t }: { items: PublicJourney[]; locale: Locale; t: Dictionary["journeys"] }) {
+export function JourneysTeaser({ items, locale, t, surface = "primary" }: { items: PublicJourney[]; locale: Locale; t: Dictionary["journeys"]; surface?: Surface }) {
   if (!items.length) return null;
   return (
-    <section aria-labelledby="journeys-title" className="section-y bg-ink text-bone">
+    <section aria-labelledby="journeys-title" data-surface={surface} className="section-y bg-ink text-bone">
       <div className="container-x">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionLabel className="text-fog">{t.label}</SectionLabel>
-            <TextReveal as="h2" id="journeys-title" className="text-display-lg mt-8 max-w-[16ch]">
+            <SectionLabel size="lg" className="text-fog">{t.label}</SectionLabel>
+            <SectionTitle id="journeys-title" className="mt-8">
               {t.teaserTitle}
-            </TextReveal>
+            </SectionTitle>
             <p className="text-lead mt-6 max-w-xl text-fog">{t.intro}</p>
           </div>
           <Link href={localePath(locale, routes.journeys)} className="group inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-turquoise">

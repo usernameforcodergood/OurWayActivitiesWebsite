@@ -69,6 +69,8 @@
     "homeLink": "OurWay — home page",
     "switchLanguage": "Αλλαγή σε Ελληνικά",
     "languageGroup": "Language selection",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
     "news": "News",
     "journeys": "Our Journeys"
   },
