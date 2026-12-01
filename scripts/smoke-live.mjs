@@ -35,7 +35,7 @@ const testPerson = { email: "delivered@resend.dev", phone: "+30 690 000 0000", c
 
 try {
   /* ---------------- pages ---------------- */
-  const pages = ["/el", "/en", "/el/activities", "/en/activities", "/el/about", "/el/contact", "/el/destinations", "/el/gallery", "/el/news", "/el/privacy", "/el/tailor-made", "/en/tailor-made", "/admin/login", "/robots.txt", "/sitemap.xml"];
+  const pages = ["/el", "/en", "/el/activities", "/en/activities", "/el/contact", "/el/destinations", "/el/gallery", "/el/news", "/el/privacy", "/el/tailor-made", "/en/tailor-made", "/admin/login", "/robots.txt", "/sitemap.xml"];
   const bad = [];
   for (const p of pages) {
     const r = await fetch(BASE + p);

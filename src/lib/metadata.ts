@@ -5,7 +5,7 @@ import { media } from "@/content/media";
 
 type BuildMetadataInput = {
   locale: Locale;
-  /** Path after the locale, e.g. "/about" ("" for home). */
+  /** Path after the locale, e.g. "/contact" ("" for home). */
   path: string;
   title: string;
   description: string;

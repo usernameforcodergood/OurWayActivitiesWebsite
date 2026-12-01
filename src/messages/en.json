@@ -17,10 +17,6 @@
         "title": "Places",
         "description": "The landscapes that draw us: mountain villages, gorges and rivers, coastlines and plains. Places with character and people."
       },
-      "about": {
-        "title": "Our philosophy",
-        "description": "What OurWay means: getting to know a place up close, through its nature, its culture and its people."
-      },
       "gallery": {
         "title": "Gallery",
         "description": "Images of Greek landscapes, villages, people and traditions."
@@ -55,7 +51,6 @@
     "home": "Home",
     "activities": "Excursions",
     "destinations": "Places",
-    "about": "Philosophy",
     "gallery": "Gallery",
     "contact": "Contact",
     "tailorMade": "Tailor-Made Experiences",
@@ -118,10 +113,30 @@
     "philosophy": {
       "label": "Our philosophy",
       "intro": "The name says almost everything. OurWay: the path we choose, and the way we walk it.",
-      "statement": "You can visit a place and leave having seen only the view. Or you can live it: walk its paths, sit at its table, listen to its stories.",
+      "statement": "You can visit a place and leave having seen only the view. Or you can truly get to know it: walk its paths, share moments with its people, taste its traditions and listen to the stories that make it unique.",
       "aside": "OurWay exists for the second kind of journey. For people who want to get to know a place, not just pass through it.",
-      "link": "Read our philosophy",
-      "valuesLabel": "What guides us"
+      "wayTitleLines": [
+        "The way is",
+        "more than the route"
+      ],
+      "wayBody": [
+        "That's why OurWay doesn't simply plan routes from A to B. It plans time: time to understand where you are, who lives there and what this place has to tell you."
+      ],
+      "valuesLabel": "What guides us",
+      "values": [
+        {
+          "title": "Authenticity",
+          "body": "We discover every place as it truly is. With its history, its people and its character, beyond the ordinary."
+        },
+        {
+          "title": "Respect",
+          "body": "We approach nature and local communities with sensitivity. We respect the traditions, the culture and everything that makes each place unique."
+        },
+        {
+          "title": "Connection",
+          "body": "We create moments that bring people closer. To each other, to nature and to the places they get to know."
+        }
+      ]
     },
     "story": {
       "label": "What you discover",
@@ -344,44 +359,6 @@
     "ctaTitle": "Have a place in mind?",
     "ctaBody": "Tell us where you'd like to go and what you'd like to experience there.",
     "cta": "Write to us"
-  },
-  "about": {
-    "hero": {
-      "eyebrow": "Philosophy",
-      "title": "Our way of getting to know a place",
-      "lead": "The name says almost everything. OurWay: the path we choose, and the way we walk it."
-    },
-    "meaningLabel": "The name",
-    "meaningTitle": "The way is more than the route",
-    "meaningBody": [
-      "Many people travel to see. We believe the real experience begins when you stop looking from a distance and step inside a place.",
-      "That's why OurWay doesn't simply plan routes from A to B. It plans time: time to understand where you are, who lives there and what this place has to tell you."
-    ],
-    "valuesLabel": "What guides us",
-    "values": [
-      {
-        "title": "Authenticity",
-        "body": "We show places as they are, not as a brochure would like them to be."
-      },
-      {
-        "title": "Respect",
-        "body": "For nature, for local communities, for their traditions."
-      },
-      {
-        "title": "Connection",
-        "body": "Between people, and between people and the place."
-      },
-      {
-        "title": "Curiosity",
-        "body": "The urge to ask, to try, to discover something beyond the obvious."
-      }
-    ],
-    "natureCultureTitle": "Nature and culture, together",
-    "natureCultureBody": "In Greece, landscape and culture are inseparable. The paths were opened by people, the villages built from the mountain's own stone, the songs tell of the sea and the pastures. You can't truly know one without the other.",
-    "evolvingLabel": "In progress",
-    "evolvingTitle": "An idea that's growing",
-    "evolvingBody": "OurWay is at its beginning. Our experiences, places and partnerships are taking shape step by step — carefully, and with people who share the same outlook.",
-    "evolvingCta": "Talk to us"
   },
   "gallery": {
     "hero": {
