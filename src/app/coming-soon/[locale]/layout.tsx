@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: LayoutProps<"/coming-soon/[lo
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0b1718",
+  themeColor: "#0b2b2e",
   colorScheme: "dark",
 };
 

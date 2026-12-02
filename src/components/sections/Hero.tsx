@@ -86,7 +86,7 @@ export function Hero({ locale, t }: Props) {
   );
 
   return (
-    <section ref={root} className="relative h-[100svh] min-h-[38rem] overflow-hidden bg-ink" aria-labelledby="hero-title">
+    <section ref={root} data-tone="cinematic" data-hero className="relative h-[100svh] min-h-[38rem] overflow-hidden bg-ink" aria-labelledby="hero-title">
       <div data-hero-parallax className="absolute inset-0 will-change-transform">
         <div data-hero-media className="grain absolute inset-0">
           <Image

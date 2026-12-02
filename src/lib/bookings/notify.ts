@@ -1,4 +1,5 @@
 import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { getEmailConfig, parseAddressList } from "@/lib/email";
 import type { Rendered } from "./emails";
 
@@ -55,4 +56,37 @@ export async function deliver(to: string | string[], replyTo: string | null, ema
     console.error(`[bookings] email via ${config.provider.name} failed: ${message}`);
     return { status: "failed", error: message.slice(0, 500), recipient };
   }
+}
+
+/** Receipts go to an address the visitor typed: the only emails a stranger can trigger. */
+const RECEIPT_KINDS = ["booking_received", "private_received"];
+const RECEIPTS_PER_ADDRESS_PER_DAY = 3;
+const RECEIPTS_SITE_WIDE_PER_HOUR = 30;
+
+/**
+ * Sends a receipt to the visitor, unless that address already got several
+ * today or the whole site sent an unusual number this hour. Without this, the
+ * public forms could be used to send our emails to anyone. The counts come
+ * from the email log in the database, so the limit holds across serverless
+ * instances (the in-memory limiter does not). If the count can't be read, no
+ * receipt is sent: the request is saved either way, the admin is still
+ * notified, and the skipped receipt shows as failed in the admin.
+ */
+export async function sendReceipt(db: SupabaseClient, to: string, replyTo: string | null, email: Rendered): Promise<DeliveryResult> {
+  const recipient = to.trim().toLowerCase();
+  if (!emailNotificationsEnabled()) return deliver(recipient, replyTo, email);
+  const since = (ms: number) => new Date(Date.now() - ms).toISOString();
+  const receipts = () => db.from("email_notifications").select("id", { count: "exact", head: true }).in("kind", RECEIPT_KINDS);
+  const [perAddress, siteWide] = await Promise.all([
+    receipts().eq("recipient", recipient).gte("created_at", since(24 * 60 * 60 * 1000)),
+    receipts().eq("status", "sent").gte("created_at", since(60 * 60 * 1000)),
+  ]);
+  if (perAddress.error || siteWide.error) {
+    console.error("[bookings] receipt throttle check failed:", (perAddress.error ?? siteWide.error)?.message);
+    return { status: "failed", recipient, error: "Receipt skipped: throttle check unavailable" };
+  }
+  if ((perAddress.count ?? 0) >= RECEIPTS_PER_ADDRESS_PER_DAY || (siteWide.count ?? 0) >= RECEIPTS_SITE_WIDE_PER_HOUR) {
+    return { status: "failed", recipient, error: "Receipt skipped: sending limit reached" };
+  }
+  return deliver(recipient, replyTo, email);
 }

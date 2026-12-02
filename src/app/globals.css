@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "../styles/theme.css";
 @import "../styles/rich-text.css";
+@import "../styles/palettes.css";
 
 /* ==========================================================================
    Public website base styles. Design tokens live in src/styles/theme.css.
@@ -112,10 +113,13 @@ html.lenis body {
 }
 
 /* Split-text line masks (GSAP SplitText) ------------------------------------ */
-.split-line {
-  overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+/* SplitText line masks: the mask clips the rising line, so it gets extra room
+   below for descenders (g, p, y in the display serif reach ~0.25em under the
+   baseline at our tight line-heights); the negative margin keeps the layout.
+   The line itself must not clip, or it would cut the descenders again. */
+.split-line-mask {
+  padding-bottom: 0.28em;
+  margin-bottom: -0.28em;
 }
 
 /* Elements that GSAP will animate in are hidden only when JS + motion are on,
@@ -123,7 +127,6 @@ html.lenis body {
 html.js-motion [data-anim="hide"] {
   visibility: hidden;
 }
-
 /* Film grain overlay for photography --------------------------------------- */
 .grain::after {
   content: "";

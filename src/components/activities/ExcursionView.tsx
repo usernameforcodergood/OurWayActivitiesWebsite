@@ -140,7 +140,7 @@ export function ExcursionView({
                   href={`#${REQUEST_FORM_ID}`}
                   data-ow-track="booking_button_click"
                   data-ow-excursion={excursion.id}
-                  className="mt-10 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-turquoise px-6 font-semibold text-ink transition-colors hover:bg-bone"
+                  className="mt-10 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-cta px-6 font-semibold text-on-cta transition-colors hover:bg-bone hover:text-ink"
                 >
                   {t.booking.jumpCta}
                   <ArrowDown aria-hidden className="size-4" />

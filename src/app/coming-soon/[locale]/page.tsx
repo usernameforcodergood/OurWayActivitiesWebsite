@@ -41,11 +41,11 @@ export default async function ComingSoonPage({ params }: PageProps<"/coming-soon
       <div aria-hidden className="grain absolute inset-0 -z-10">
         <BackgroundVideo
           poster="/videos/experiences-kissavos-poster.jpg"
-          src="/videos/experiences-kissavos-1280.mp4"
-          mobileSrc="/videos/experiences-kissavos-864.mp4"
+          src="/videos/experiences-kissavos-1920.mp4"
+          mobileSrc="/videos/experiences-kissavos-1280.mp4"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/35 to-ink/90" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(11,23,24,0.55)_75%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(6,24,25,0.55)_75%)]" />
       </div>
 
       {/* Top bar: logo + language switch (same GR / EN pattern as the site). */}

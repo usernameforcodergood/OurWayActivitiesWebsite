@@ -7,6 +7,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { galleryKeys } from "@/content/media";
 import { PageHero } from "@/components/ui/PageHero";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { CTASection } from "@/components/sections/CTASection";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/gallery">): Promise<Metadata> {
   const { locale } = await params;
@@ -29,6 +30,9 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/galle
           <p className="mt-10 text-sm text-fog">{t.gallery.notice}</p>
         </div>
       </section>
+
+      {/* Closing invitation with the sea photo, moved here from the homepage */}
+      <CTASection locale={locale} t={t.home.cta} image="coastCliff" />
     </>
   );
 }

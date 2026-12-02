@@ -11,7 +11,8 @@ type Props = {
   image: MediaKey;
   locale: Locale;
   label: string;
-  index: number;
+  /** Optional "01"-style number before the label. */
+  index?: number;
   children: ReactNode;
 };
 
@@ -53,7 +54,7 @@ export function ExpandingImage({ image, locale, label, index, children }: Props)
   );
 
   return (
-    <div ref={root} className="relative">
+    <div ref={root} data-tone="cinematic" className="relative">
       <div data-frame className="relative h-[92svh] min-h-[34rem] overflow-hidden bg-moss">
         <div data-img className="absolute inset-0 will-change-transform">
           <Image src={item.src} alt={item.alt[locale]} fill sizes="100vw" className="object-cover" />
@@ -61,7 +62,7 @@ export function ExpandingImage({ image, locale, label, index, children }: Props)
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-ink/10" />
         <div data-copy className="container-x absolute inset-x-0 bottom-0 pb-14 md:pb-24">
           <p className="text-eyebrow mb-6 flex items-center gap-3 text-bone/80">
-            <span className="tabular-nums">{pad(index)}</span>
+            {index != null && <span className="tabular-nums">{pad(index)}</span>}
             <span aria-hidden className="h-px w-8 bg-current/50" />
             {label}
           </p>

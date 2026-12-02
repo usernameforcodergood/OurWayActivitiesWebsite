@@ -151,7 +151,7 @@ export function TailorMadeDetailsForm({ request }: { request: PrivateRequestRow 
           <input id="td-date_to" type="date" value={form.date_to ?? ""} onChange={(e) => set("date_to", e.target.value)} className="admin-input" {...a11y("date_to")} />
         </Field>
         <label className="flex items-center gap-2.5 text-sm sm:col-span-2">
-          <input type="checkbox" checked={form.dates_flexible} onChange={(e) => set("dates_flexible", e.target.checked)} className="size-4 accent-[#12211d]" />
+          <input type="checkbox" checked={form.dates_flexible} onChange={(e) => set("dates_flexible", e.target.checked)} className="size-4 accent-deep-teal" />
           {P.datesFlexible}
         </label>
         <Field id="td-budget" label={P.budget} optional error={err("budget_per_person")} className="sm:col-span-2">

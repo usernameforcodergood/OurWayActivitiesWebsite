@@ -19,6 +19,8 @@ export interface EmailProvider {
   send(email: OutgoingEmail): Promise<void>;
 }
 
+const SEND_TIMEOUT_MS = 8000;
+
 class ResendProvider implements EmailProvider {
   readonly name = "resend";
   private client: Resend;
@@ -29,14 +31,23 @@ class ResendProvider implements EmailProvider {
     this.client = new Resend(apiKey);
   }
   async send(email: OutgoingEmail): Promise<void> {
-    const { error } = await this.client.emails.send({
-      from: this.from,
-      to: email.to,
-      replyTo: email.replyTo,
-      subject: email.subject,
-      text: email.text,
-      html: email.html,
+    // A stalled provider must not hold the request (and its billed compute) until the
+    // platform timeout. The request is already saved; a timeout is logged as failed.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`Resend timeout after ${SEND_TIMEOUT_MS} ms`)), SEND_TIMEOUT_MS);
     });
+    const { error } = await Promise.race([
+      this.client.emails.send({
+        from: this.from,
+        to: email.to,
+        replyTo: email.replyTo,
+        subject: email.subject,
+        text: email.text,
+        html: email.html,
+      }),
+      timeout,
+    ]).finally(() => clearTimeout(timer));
     if (error) throw new Error(`Resend error: ${error.name}`);
   }
 }

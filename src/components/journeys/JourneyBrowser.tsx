@@ -36,7 +36,7 @@ export function JourneyBrowser({ items, locale, t, categories }: Props) {
   const chip = (active: boolean) =>
     cn(
       "min-h-11 rounded-full px-5 text-sm font-semibold ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise",
-      active ? "bg-turquoise text-ink ring-turquoise" : "text-bone/85 ring-bone/25 hover:bg-bone/10 hover:text-bone",
+      active ? "bg-cta text-on-cta ring-cta" : "text-bone/85 ring-bone/25 hover:bg-bone/10 hover:text-bone",
     );
   const select =
     "min-h-11 rounded-full bg-bone/5 px-4 text-sm text-bone ring-1 ring-bone/25 focus:outline-none focus:ring-2 focus:ring-turquoise [&>option]:text-ink";

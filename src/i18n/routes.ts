@@ -6,7 +6,6 @@ export const routes = {
   home: "",
   activities: "/activities",
   destinations: "/destinations",
-  about: "/about",
   gallery: "/gallery",
   contact: "/contact",
   news: "/news",

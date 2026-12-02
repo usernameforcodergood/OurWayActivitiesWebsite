@@ -12,7 +12,7 @@ import {
   type TailorMadeRequestData,
 } from "@/lib/bookings/validation";
 import { formatDateLong, renderAdminNewPrivate, renderPrivateReceived } from "@/lib/bookings/emails";
-import { adminInbox, adminInboxes, deliver, emailNotificationsEnabled, type EmailKind } from "@/lib/bookings/notify";
+import { adminInbox, adminInboxes, deliver, emailNotificationsEnabled, sendReceipt, type EmailKind } from "@/lib/bookings/notify";
 
 /**
  * Tailor-made experience request. Saved as "new" in public.private_requests;
@@ -64,12 +64,19 @@ const LABELS = {
   },
 } as const;
 
-function details(d: TailorMadeRequestData, locale: "el" | "en"): Array<[string, string]> {
+/**
+ * `forCustomer`: the visitor's receipt lists only the fixed choices. Free text
+ * (destination, budget, description, requirements) goes to the admin only:
+ * echoing it to a typed-in address would let anyone send their own text in
+ * our emails.
+ */
+function details(d: TailorMadeRequestData, locale: "el" | "en", forCustomer = false): Array<[string, string]> {
   const L = LABELS[locale];
   const out: Array<[string, string]> = [[L.type, TYPES[locale][d.experienceType]]];
-  if (d.destination) out.push([L.destination, d.destination]);
+  if (d.destination && !forCustomer) out.push([L.destination, d.destination]);
   const range = [d.dateFrom, d.dateTo].filter(Boolean).map((x) => formatDateLong(x!, locale)).join(" – ");
   out.push([L.dates, d.datesFlexible ? `${range} (${L.flexible})` : range]);
+  if (forCustomer) return out;
   if (d.budgetPerPerson) out.push([L.budget, d.budgetPerPerson]);
   out.push([L.description, d.description]);
   if (d.additionalRequirements) out.push([L.additional, d.additionalRequirements]);
@@ -140,7 +147,7 @@ export async function POST(request: Request) {
     inboxes.length
       ? deliver(inboxes, d.email, renderAdminNewPrivate({ ...base, locale: "el", details: details(d, "el") }, `${siteConfig.url}/admin/tailor-made/${result.id}`))
       : Promise.resolve({ status: "not_configured" as const, recipient: "—", error: "No admin inbox configured" }),
-    deliver(d.email, inbox, renderPrivateReceived({ ...base, locale: d.locale, details: details(d, d.locale) })),
+    sendReceipt(db, d.email, inbox, renderPrivateReceived({ ...base, locale: d.locale, details: details(d, d.locale, true) })),
   ]);
   const log = (kind: EmailKind, r: { status: string; recipient: string; error?: string }) =>
     db.rpc("record_submission_email", {

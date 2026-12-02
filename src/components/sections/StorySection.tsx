@@ -2,45 +2,43 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { TextReveal } from "@/components/animations/TextReveal";
 import { ImageReveal } from "@/components/animations/ImageReveal";
-import { ExpandingImage } from "@/components/animations/ExpandingImage";
 import { LayeredImages } from "@/components/animations/LayeredImages";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { pad } from "@/lib/utils";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SectionTitle, type Surface } from "@/components/ui/SectionTitle";
 
 type Block = Dictionary["home"]["story"]["blocks"][number];
 
 function BlockText({ block, index, className }: { block: Block; index: number; className?: string }) {
   return (
     <div className={className}>
-      <p className="text-eyebrow mb-6 flex items-center gap-3 text-bark">
+      <p className="text-eyebrow mb-6 flex items-center gap-3 text-fog">
         <span className="tabular-nums">{pad(index + 1)}</span>
         <span aria-hidden className="h-px w-8 bg-current/40" />
         {block.kicker}
       </p>
-      <TextReveal as="h3" className="text-display-md text-ink">
+      <TextReveal as="h3" className="text-display-md">
         {block.title}
       </TextReveal>
-      <p className="text-lead mt-6 max-w-lg text-bark">{block.body}</p>
+      <p className="text-lead mt-6 max-w-lg text-fog">{block.body}</p>
     </div>
   );
 }
 
 /**
  * Section 3 — four compositions that deliberately differ:
- * image-left / text-left / full-bleed overlay / layered asymmetric.
+ * image-left / text-left / image-left / layered asymmetric.
  */
-export function StorySection({ locale, t }: { locale: Locale; t: Dictionary["home"]["story"] }) {
+export function StorySection({ locale, t, surface = "primary" }: { locale: Locale; t: Dictionary["home"]["story"]; surface?: Surface }) {
   const [nature, culture, people, place] = t.blocks;
 
   return (
-    <section aria-labelledby="story-title" className="on-light relative bg-stone text-ink">
+    <section aria-labelledby="story-title" data-surface={surface} className="relative bg-ink text-bone">
       <div className="container-x section-y pb-0">
-        <SectionLabel index="03" className="text-bark">
-          {t.label}
-        </SectionLabel>
-        <TextReveal as="h2" id="story-title" className="text-display-lg mt-8 max-w-[16ch]">
+        <SectionLabel size="lg" className="text-fog">{t.label}</SectionLabel>
+        <SectionTitle id="story-title" className="mt-8">
           {t.title}
-        </TextReveal>
+        </SectionTitle>
       </div>
 
       {/* A — image left, text right */}
@@ -73,24 +71,27 @@ export function StorySection({ locale, t }: { locale: Locale; t: Dictionary["hom
             locale={locale}
             sizes="(min-width: 768px) 20vw, 40vw"
             direction="up"
-            className="absolute -bottom-10 -left-4 aspect-[3/4] w-[38%] border-[6px] border-stone md:-bottom-16 md:-left-20 md:w-[34%] md:border-8"
+            className="absolute -bottom-10 -left-4 aspect-[3/4] w-[38%] border-[6px] border-ink md:-bottom-16 md:-left-20 md:w-[34%] md:border-8"
           />
         </div>
       </div>
 
-      {/* C — full-bleed image that opens up to the edges, overlay text */}
-      <div className="pt-32 md:pt-56">
-        <ExpandingImage image="shepherd" locale={locale} label={people.kicker} index={3}>
-          <TextReveal as="h3" className="text-display-lg max-w-[18ch] text-bone">
-            {people.title}
-          </TextReveal>
-          <p className="text-lead mt-6 max-w-xl text-bone/85">{people.body}</p>
-        </ExpandingImage>
+      {/* C — image left, text right (same composition as A) */}
+      <div className="container-x grid items-center gap-10 pt-32 md:grid-cols-12 md:gap-8 md:pt-56">
+        <ImageReveal
+          image="shepherd"
+          locale={locale}
+          sizes="(min-width: 768px) 55vw, 100vw"
+          direction="left"
+          parallax={10}
+          className="aspect-[4/5] md:col-span-7 md:aspect-[5/6]"
+        />
+        <BlockText block={people} index={2} className="md:col-span-4 md:col-start-9" />
       </div>
 
       {/* D — layered, overlapping, asymmetric */}
       <div className="container-x section-y">
-        <LayeredImages locale={locale} primary="owStoneLane" secondary="owCaveChapel" tertiary="owLocalProducts">
+        <LayeredImages locale={locale} primary="owStoneLane" secondary="owCaveChapel" tertiary="owForestBridge">
           <BlockText block={place} index={3} />
         </LayeredImages>
       </div>

@@ -6,8 +6,8 @@ import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { media, type MediaKey } from "@/content/media";
 import type { Locale } from "@/i18n/config";
 
-/** Full-bleed background photograph drifting slower than the page. */
-export function ParallaxBackground({ image, locale }: { image: MediaKey; locale: Locale }) {
+/** Full-bleed background photograph drifting slower than the page. `decorative` hides it from screen readers. */
+export function ParallaxBackground({ image, locale, decorative = false }: { image: MediaKey; locale: Locale; decorative?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const item = media[image];
 
@@ -33,7 +33,7 @@ export function ParallaxBackground({ image, locale }: { image: MediaKey; locale:
 
   return (
     <div ref={ref} className="grain absolute -inset-y-[12%] inset-x-0 will-change-transform">
-      <Image src={item.src} alt={item.alt[locale]} fill sizes="100vw" className="object-cover" />
+      <Image src={item.src} alt={decorative ? "" : item.alt[locale]} fill sizes="100vw" className="object-cover" />
     </div>
   );
 }

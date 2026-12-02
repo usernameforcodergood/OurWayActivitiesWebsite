@@ -6,6 +6,7 @@ import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { media, type MediaKey } from "@/content/media";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import type { Surface } from "@/components/ui/SectionTitle";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ImageReveal } from "@/components/animations/ImageReveal";
 import { pad } from "@/lib/utils";
@@ -13,7 +14,7 @@ import { pad } from "@/lib/utils";
 /** One photograph per chapter (by position). */
 const CHAPTER_IMAGES: MediaKey[] = ["owAutumnPath", "owFogForest", "owWorkshopTable", "owSummitMarker"];
 
-type Props = { locale: Locale; t: Dictionary["home"]["pinned"] };
+type Props = { locale: Locale; t: Dictionary["home"]["pinned"]; surface?: Surface };
 
 /**
  * Section 5 — "The journey". On desktop the section pins for ~3 viewport
@@ -22,7 +23,7 @@ type Props = { locale: Locale; t: Dictionary["home"]["pinned"] };
  * On small screens (or with reduced motion) it becomes a natural vertical
  * sequence — no pinning, no scroll hijacking.
  */
-export function PinnedStorySection({ locale, t }: Props) {
+export function PinnedStorySection({ locale, t, surface = "primary" }: Props) {
   const root = useRef<HTMLElement>(null);
   const chapters = t.chapters;
 
@@ -73,7 +74,7 @@ export function PinnedStorySection({ locale, t }: Props) {
   );
 
   return (
-    <section ref={root} aria-labelledby="journey-title" className="relative bg-forest text-bone">
+    <section ref={root} aria-labelledby="journey-title" data-surface={surface} className="relative bg-ink text-bone">
       <h2 id="journey-title" className="sr-only">
         {t.label}
       </h2>
@@ -82,9 +83,9 @@ export function PinnedStorySection({ locale, t }: Props) {
       <div data-pin className="hidden h-[100svh] min-h-[40rem] md:block">
         <div className="container-x grid h-full grid-cols-12 gap-8 pb-12 pt-[calc(var(--header-h)+2.5rem)]">
           <div className="col-span-5 flex flex-col justify-between">
-            <SectionLabel index="04" className="text-fog">
-              {t.label}
-            </SectionLabel>
+            <div aria-hidden>
+              <SectionLabel size="lg" className="text-fog">{t.label}</SectionLabel>
+            </div>
 
             <div className="relative h-[52%]">
               {chapters.map((c, i) => (
@@ -132,9 +133,9 @@ export function PinnedStorySection({ locale, t }: Props) {
 
       {/* Mobile: natural vertical sequence */}
       <div className="container-x section-y md:hidden">
-        <SectionLabel index="04" className="text-fog">
-          {t.label}
-        </SectionLabel>
+        <div aria-hidden>
+          <SectionLabel size="lg" className="text-fog">{t.label}</SectionLabel>
+        </div>
         <ol className="mt-12 space-y-20">
           {chapters.map((c, i) => (
             <li key={c.kicker}>
@@ -146,7 +147,7 @@ export function PinnedStorySection({ locale, t }: Props) {
                 className="aspect-[4/5]"
               />
               <p className="text-eyebrow mb-4 mt-8 flex items-center gap-3 text-mint">
-                <span className="tabular-nums text-fog">{pad(i + 1)}</span>
+                <span aria-hidden className="h-px w-8 bg-current/40" />
                 {c.kicker}
               </p>
               <h3 className="text-display-md">{c.title}</h3>

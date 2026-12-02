@@ -157,7 +157,7 @@ export function RichTextEditor({ id, value, onChange, label, describedBy, placeh
   });
 
   return (
-    <div className="rte rounded-lg border border-ink/20 bg-white transition-[border-color,box-shadow] focus-within:border-turquoise focus-within:shadow-[0_0_0_3px_rgb(32_175_192/0.2)]">
+    <div className="rte rounded-lg border border-ink/20 bg-white transition-[border-color,box-shadow] focus-within:border-turquoise focus-within:shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-cta)_20%,transparent)]">
       {editor ? <Toolbar editor={editor} /> : <div className="h-[2.875rem] rounded-t-lg border-b border-ink/10 bg-stone" />}
       <EditorContent editor={editor} />
       {editor && <Footer editor={editor} />}

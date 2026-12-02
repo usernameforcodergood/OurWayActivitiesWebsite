@@ -16,11 +16,11 @@ type Props = {
 /** Closing invitation — reused on every page that ends in an inquiry. */
 export function CTASection({ locale, t, image = "coastCliff", href }: Props) {
   return (
-    <section aria-labelledby="cta-title" className="relative overflow-hidden bg-ink text-bone">
+    <section aria-labelledby="cta-title" data-tone="cinematic" className="relative overflow-hidden bg-ink text-bone">
       <ParallaxBackground image={image} locale={locale} />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30" />
       <div className="container-x relative flex min-h-[85svh] flex-col justify-end py-24 md:py-32">
-        <SectionLabel className="text-bone/80">{t.label}</SectionLabel>
+        <SectionLabel size="lg" className="text-bone/80">{t.label}</SectionLabel>
         <TextReveal as="h2" id="cta-title" by="words" className="text-display-xl mt-8 max-w-[13ch]">
           {t.title}
         </TextReveal>

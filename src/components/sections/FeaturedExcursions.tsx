@@ -6,7 +6,7 @@ import { localePath, routes } from "@/i18n/routes";
 import type { PublicExcursion } from "@/lib/cms/types";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ButtonLink } from "@/components/ui/Button";
-import { TextReveal } from "@/components/animations/TextReveal";
+import { SectionTitle, type Surface } from "@/components/ui/SectionTitle";
 import { ExperienceCard } from "@/components/activities/ExperienceCard";
 
 /**
@@ -15,19 +15,19 @@ import { ExperienceCard } from "@/components/activities/ExperienceCard";
  * "being prepared" note instead of disappearing (which would move the next
  * section up next to the Philosophy).
  */
-export function FeaturedExcursions({ items, locale, t }: { items: PublicExcursion[]; locale: Locale; t: Dictionary }) {
+export function FeaturedExcursions({ items, locale, t, surface = "primary" }: { items: PublicExcursion[]; locale: Locale; t: Dictionary; surface?: Surface }) {
   const f = t.home.featured;
   return (
-    <section aria-labelledby="featured-title" className="section-y border-t border-bone/10 bg-ink text-bone">
+    <section aria-labelledby="featured-title" data-surface={surface} className="section-y bg-ink text-bone">
       <div className="container-x">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionLabel index="02" className="text-fog">
+            <SectionLabel size="lg" className="text-fog">
               {f.label}
             </SectionLabel>
-            <TextReveal as="h2" id="featured-title" className="text-display-lg mt-8 max-w-[16ch]">
+            <SectionTitle id="featured-title" className="mt-8">
               {f.title}
-            </TextReveal>
+            </SectionTitle>
           </div>
           <Link href={localePath(locale, routes.activities)} className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-turquoise">
             {f.all}

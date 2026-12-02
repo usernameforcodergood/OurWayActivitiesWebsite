@@ -54,7 +54,8 @@ export function TextReveal({
               const targets = by === "lines" ? self.lines : self.words;
               gsap.set(el, { visibility: "visible" });
               return gsap.from(targets, {
-                yPercent: by === "lines" ? 110 : 40,
+                // 135%: clears the mask's extra descender room so the line starts fully hidden.
+                yPercent: by === "lines" ? 135 : 40,
                 opacity: by === "lines" ? 1 : 0,
                 duration: by === "lines" ? 1.3 : 1,
                 ease: "expo.out",

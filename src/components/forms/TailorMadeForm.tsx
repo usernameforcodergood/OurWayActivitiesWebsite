@@ -182,7 +182,7 @@ export function TailorMadeForm({ locale, t, common, notBooking, privacyHref }: P
                     "border-ink/20 text-ink hover:border-ink/60",
                     "peer-checked:border-ink peer-checked:bg-ink peer-checked:text-bone",
                     "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink",
-                    errors.experienceType && "border-[#9a3b1f]/60",
+                    errors.experienceType && "border-error/60",
                   )}
                 >
                   {t.types[type]}
@@ -193,7 +193,7 @@ export function TailorMadeForm({ locale, t, common, notBooking, privacyHref }: P
           <p
             id="tm-experienceType-error"
             role={errors.experienceType ? "alert" : undefined}
-            className={errors.experienceType ? "mt-2 text-sm text-[#9a3b1f]" : "sr-only"}
+            className={errors.experienceType ? "mt-2 text-sm text-error" : "sr-only"}
           >
             {msg(errors.experienceType?.message)}
           </p>
@@ -293,7 +293,7 @@ export function TailorMadeForm({ locale, t, common, notBooking, privacyHref }: P
           . <span aria-hidden className="text-deep-teal">*</span>
         </label>
       </div>
-      <p id="tm-consent-error" role={errors.consent ? "alert" : undefined} className={errors.consent ? "mt-2 text-sm text-[#9a3b1f]" : "sr-only"}>
+      <p id="tm-consent-error" role={errors.consent ? "alert" : undefined} className={errors.consent ? "mt-2 text-sm text-error" : "sr-only"}>
         {msg(errors.consent?.message)}
       </p>
 
@@ -308,8 +308,8 @@ export function TailorMadeForm({ locale, t, common, notBooking, privacyHref }: P
             exit={{ opacity: 0, height: 0 }}
             className="mt-8 overflow-hidden outline-none"
           >
-            <div className="flex gap-3 border-l-2 border-[#9a3b1f] bg-[#9a3b1f]/[0.06] p-4 text-sm">
-              <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-[#9a3b1f]" />
+            <div className="flex gap-3 border-l-2 border-error bg-error/[0.06] p-4 text-sm">
+              <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-error" />
               <div>
                 <p className="font-semibold">{common.errorTitle}</p>
                 <p className="mt-1 text-bark">{errorText(status.code)}</p>

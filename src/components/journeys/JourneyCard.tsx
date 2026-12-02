@@ -27,7 +27,7 @@ export function JourneyCard({ journey, locale, t }: { journey: PublicJourney; lo
               <ImageOff aria-hidden className="size-8 text-fog/50" />
             </div>
           )}
-          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs font-semibold text-bone backdrop-blur-sm">
+          <span data-tone="cinematic" className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 text-xs font-semibold text-bone backdrop-blur-sm">
             <CheckCircle2 aria-hidden className="size-3.5 text-turquoise" />
             {t.completed}
           </span>

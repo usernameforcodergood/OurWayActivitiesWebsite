@@ -139,7 +139,8 @@ export function GalleryGrid({ items: input, locale, t }: Props) {
                 />
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-ink/80 to-transparent p-4 pt-12 text-left text-sm text-bone opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+                  data-tone="cinematic"
+                  className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-ink/80 to-transparent p-4 pt-12 text-left text-sm text-bone opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
                 >
                   {m.alt}
                 </span>
@@ -157,6 +158,7 @@ export function GalleryGrid({ items: input, locale, t }: Props) {
             aria-modal="true"
             aria-label={t.dialogLabel}
             data-lenis-prevent
+            data-tone="cinematic"
             className="fixed inset-0 z-[60] flex flex-col bg-ink/95 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Briefcase, Flag, Heart, Mountain, TreePine, Users } from "lucide-react";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localePath, routes } from "@/i18n/routes";
@@ -12,6 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ImageReveal } from "@/components/animations/ImageReveal";
 import { TextReveal } from "@/components/animations/TextReveal";
 import { TailorMadeForm } from "@/components/forms/TailorMadeForm";
+import { AudienceWheel } from "@/components/sections/AudienceWheel";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/tailor-made">): Promise<Metadata> {
   const { locale } = await params;
@@ -19,9 +19,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/tailor-m
   const t = await getDictionary(locale);
   return buildMetadata({ locale, path: routes.tailorMade, ...t.meta.pages.tailorMade });
 }
-
-/** One icon per audience, in the order of `tailorMade.audience.items`. */
-const AUDIENCE_ICONS = [Users, TreePine, Heart, Briefcase, Flag, Mountain];
 
 /** Tailor-Made Experiences: what we design, for whom, how — and the request form. */
 export default async function TailorMadePage({ params }: PageProps<"/[locale]/tailor-made">) {
@@ -37,43 +34,25 @@ export default async function TailorMadePage({ params }: PageProps<"/[locale]/ta
         eyebrow={p.hero.eyebrow}
         title={p.hero.title}
         lead={p.hero.lead}
-        image="ridgeAutumn"
+        image="owEverest"
+        imagePosition="object-[50%_76%]"
         actions={<ButtonLink href="#plan">{p.hero.cta}</ButtonLink>}
       />
 
       {/* Who we design for */}
       <section aria-labelledby="audience-title" className="section-y bg-ink text-bone">
         <div className="container-x">
-          <div className="grid gap-8 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <SectionLabel className="text-fog">{p.audience.label}</SectionLabel>
-              <TextReveal as="h2" id="audience-title" by="words" className="text-display-md mt-6">
-                {p.audience.title}
-              </TextReveal>
-            </div>
-            <p className="text-lead self-end text-bone/75 md:col-span-6 md:col-start-7">{p.audience.intro}</p>
+          <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+            <SectionLabel className="text-fog">{p.audience.label}</SectionLabel>
+            <p className="text-lead mt-6 text-bone/75">{p.audience.intro}</p>
           </div>
 
-          <ul className="mt-16 grid gap-px overflow-hidden border border-bone/10 bg-bone/10 sm:grid-cols-2 lg:grid-cols-3 md:mt-24">
-            {p.audience.items.map((a, i) => {
-              const Icon = AUDIENCE_ICONS[i] ?? Users;
-              return (
-                <li key={a.title} className="group relative bg-ink p-8 transition-colors duration-500 hover:bg-forest sm:p-10">
-                  <div className="flex items-start justify-between">
-                    <Icon aria-hidden className="size-7 text-mint transition-transform duration-500 ease-out-expo group-hover:-translate-y-1" strokeWidth={1.4} />
-                    <span className="text-xs tabular-nums text-fog">{pad(i + 1)}</span>
-                  </div>
-                  <h3 className="font-display mt-10 text-2xl leading-tight">{a.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-bone/70">{a.body}</p>
-                </li>
-              );
-            })}
-          </ul>
+          <AudienceWheel title={p.audience.title} items={p.audience.items} />
         </div>
       </section>
 
       {/* Not just hiking */}
-      <section aria-labelledby="kinds-title" className="relative overflow-hidden bg-moss text-bone">
+      <section aria-labelledby="kinds-title" data-tone="cinematic" className="relative overflow-hidden bg-moss text-bone">
         <div className="grid md:grid-cols-12">
           <div className="section-y container-x flex flex-col justify-center md:order-1 md:col-span-7 md:pr-14 lg:pr-20">
             <SectionLabel className="text-mint">{p.kinds.label}</SectionLabel>

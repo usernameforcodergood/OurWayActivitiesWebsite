@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BarChart3,
   CalendarRange,
@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   LogOut,
   Megaphone,
+  Palette,
   Route,
   Mail,
   Menu,
@@ -34,6 +35,7 @@ const NAV = [
   { href: "/admin/journeys", label: t.nav.journeys, icon: Route },
   { href: "/admin/announcements", label: t.nav.announcements, icon: Megaphone },
   { href: "/admin/media", label: t.nav.media, icon: ImageIcon },
+  { href: "/admin/colours", label: t.nav.colours, icon: Palette }, // Colour Studio (temporary)
   { href: "/admin/settings", label: t.nav.settings, icon: Settings },
 ];
 
@@ -94,15 +96,36 @@ function SidebarFooter({ email }: { email: string }) {
 
 export function AdminShell({ email, children }: { email: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
   // Staff browsers are never counted in the website statistics.
   useEffect(() => markInternalBrowser(), []);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // Modal menu: focus moves in, Tab stays inside, Escape closes, focus returns to the button.
+    const opener = trigger.current;
+    panel.current?.querySelector<HTMLElement>("button, a[href]")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab" || !panel.current) return;
+      const items = panel.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      opener?.focus();
+    };
   }, [open]);
 
   return (
@@ -128,6 +151,7 @@ export function AdminShell({ email, children }: { email: string; children: React
         </Link>
         <button
           type="button"
+          ref={trigger}
           onClick={() => setOpen(true)}
           aria-label={t.nav.menu}
           aria-expanded={open}
@@ -146,7 +170,7 @@ export function AdminShell({ email, children }: { email: string; children: React
             className="absolute inset-0 bg-ink/50"
             onClick={() => setOpen(false)}
           />
-          <div id="admin-mobile-nav" className="absolute inset-y-0 left-0 flex w-72 flex-col justify-between bg-forest p-4 text-bone">
+          <div ref={panel} id="admin-mobile-nav" className="absolute inset-y-0 left-0 flex w-72 flex-col justify-between bg-forest p-4 text-bone">
             <div>
               <div className="mb-6 flex items-center justify-between px-3">
                 <span className="font-semibold">{t.brand}</span>

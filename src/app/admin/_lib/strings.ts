@@ -15,6 +15,7 @@ export const t = {
     messages: "Μηνύματα επικοινωνίας",
     media: "Πολυμέσα",
     settings: "Ρυθμίσεις",
+    colours: "Colour Studio",
     logout: "Αποσύνδεση",
     viewSite: "Προβολή ιστοσελίδας",
     menu: "Μενού",
