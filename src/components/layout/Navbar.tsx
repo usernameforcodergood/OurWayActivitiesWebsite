@@ -11,7 +11,6 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { getLenis } from "./SmoothScroll";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useExperienceChoice } from "./ExperienceChoice";
 import { cn, pad } from "@/lib/utils";
 
@@ -30,7 +29,6 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Navbar({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -53,8 +51,6 @@ export function Navbar({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
       // ~140px), so there is no moment where it switches on — it just fills in.
       const p = Math.min(Math.max((y - 8) / 140, 0), 1);
       backdrop.current?.style.setProperty("opacity", String(p));
-      // Palette flip (light mode text colours) at the midpoint, with hysteresis.
-      setScrolled((s) => (s ? p > 0.4 : p > 0.6));
       if (delta !== 0) travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
       if (y < 480 || travel < -12) setHidden(false);
       else if (travel > 24) setHidden(true);
@@ -153,7 +149,6 @@ export function Navbar({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
   return (
     <>
       <header
-        data-scrolled={scrolled && !open ? "" : undefined}
         className={cn(
           // Gentle out-quint slide; the backdrop below is driven by scroll position.
           "fixed inset-x-0 top-0 z-50 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
@@ -208,7 +203,6 @@ export function Navbar({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
               switchLabel={t.switchLanguage}
               className="text-bone"
             />
-            <ThemeToggle toLight={t.themeToLight} toDark={t.themeToDark} />
             <div className="hidden sm:block">
               <Button type="button" aria-haspopup="dialog" onClick={choice.open} className="!min-h-11 !px-5 !py-2.5 !text-sm">
                 {t.inquire}

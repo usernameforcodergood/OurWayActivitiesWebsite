@@ -1,4 +1,3 @@
-import { THEME_STORAGE_KEY } from "./palette";
 import type { ScrollAnchor } from "./scroll-anchor";
 
 /**
@@ -76,16 +75,11 @@ export function endLocaleSwitch() {
 }
 
 /**
- * Re-applies what the inline pre-paint scripts in the locale layout set on
- * <html> (motion flag, light palette), which a root-layout re-mount drops.
+ * Re-applies what the pre-paint motion script in the locale layout sets on
+ * <html> (the js-motion class), which a root-layout re-mount drops.
  * Idempotent, so it is safe to call on every arrival.
  */
 export function restoreRootState() {
   const root = document.documentElement;
   if (!reducedMotion()) root.classList.add("js-motion");
-  try {
-    if (sessionStorage.getItem(THEME_STORAGE_KEY) === "light") root.setAttribute("data-palette", "light");
-  } catch {
-    /* storage unavailable: dark, the default */
-  }
 }

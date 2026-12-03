@@ -133,8 +133,8 @@ export function BarList({ rows, valueLabel, empty }: { rows: { key: string; labe
   );
 }
 
-// Chart series colours — Tropical Expedition (theme.css): deep teal, turquoise, mango, mint teal, bark, dark mango, light mint.
-const PALETTE = ["#133f43", "#21b0c5", "#f2b36b", "#3cbc9f", "#485f5e", "#88643c", "#6ec5b6"];
+// Chart series colours — Alpine Glow (theme.css): deep glacier, glacier blue, alpenglow, deep glacier blue, bark, dark alpenglow, sunlit granite.
+const PALETTE = ["#1c3850", "#7aaed6", "#f0ab7f", "#2f6690", "#4a5a68", "#9a5a32", "#dcae9c"];
 
 /** Donut with a legend; values are shares of the total. */
 export function Donut({ rows, center }: { rows: { key: string; label: string; value: number }[]; center?: string }) {

@@ -2,39 +2,40 @@
 
 @theme {
   /* ── Source colours: every hex value lives here and nowhere else ────────── */
-  /* Palette: "Tropical Expedition" (chosen 2026-11-29 in the Colour Studio).
-     Identity swatches: lagoon night #0b2b2e, turquoise #21b0c5 (logo arrow),
-     mint teal #3cbc9f (logo river), mango #f2b36b, warm white #fff9ef.
-     The "logo-*" names are kept so components need no changes. */
-  --color-brand-turquoise: #21b0c5; /* logo turquoise — solid buttons (7:1 with near-black label) */
-  --color-logo-turquoise: #25b2c6; /* turquoise for links/accents on dark — 5.9:1 on charcoal */
-  --color-logo-mint: #f2b36b; /* mango — secondary accent: icons, numbers, details on dark */
-  --color-deep-teal: #133f43; /* logo deep teal — brand panels, headings/accents on light */
-  --color-turquoise-soft: #25b2c6; /* turquoise for text on deep-teal panels (4.5:1) */
-  --color-lichen: #f2b36b; /* mango for text on deep-teal panels */
-  /* Dark base: lagoon night */
-  --color-charcoal: #0b2b2e; /* page background */
-  --color-graphite: #213e3f; /* sections + cards, distinct from the page */
-  --color-slate-mist: #c5e7d7; /* muted text on dark (warm white + mint teal) */
-  --color-near-black: #061819; /* label on bright buttons */
+  /* Palette: "Alpine Glow" (2026-12-03), sampled from a snowy peak at golden
+     hour. Replaces "Tropical Expedition" (lagoon night #0b2b2e, turquoise
+     #21b0c5, mango #f2b36b), whose petrol base felt unnatural.
+     Identity swatches: forest-shadow night #131e28, glacier blue #8cbadb (sky),
+     alpenglow #f0ab7f (sunlit peak + pines), snow #f6f2ed.
+     The "logo-*", "turquoise" and "mint" names are kept so components need no
+     changes: "turquoise" now holds glacier blue, "mint" alpenglow. */
+  --color-alpenglow: #f0ab7f; /* sunlit peak — solid buttons (9.6:1 with near-black label) */
+  --color-brand-turquoise: #7aaed6; /* glacier blue fill (7.8:1 with near-black label) */
+  --color-logo-turquoise: #8cbadb; /* glacier blue for links/accents on dark — 8.2:1 on charcoal */
+  --color-logo-mint: #f2b48a; /* alpenglow — secondary accent: icons, numbers, details on dark */
+  --color-deep-teal: #1c3850; /* deep glacier shadow — brand panels, headings/accents on light */
+  --color-turquoise-soft: #9cc6e6; /* glacier blue for text on deep panels (6.7:1) */
+  --color-lichen: #f4bd96; /* alpenglow for text on deep panels (7.3:1) */
+  /* Dark base: the forest in shadow */
+  --color-charcoal: #131e28; /* page background */
+  --color-graphite: #1e2f3e; /* sections + cards, distinct from the page */
+  --color-slate-mist: #b6c7d5; /* muted text on dark (snow in shade) */
+  --color-near-black: #0c141b; /* label on bright buttons */
   /* Light neutrals */
-  --color-off-white: #fff9ef; /* warm white — text on dark (14.3:1 on charcoal) */
-  --color-white: #fffdf9;
-  /* Light mode (palettes.css) */
-  --color-light-page: #fff9ef;
-  --color-light-card: #fdeeda; /* warm white tinted with mango */
-  --color-light-text: #133f43; /* deep teal text, 11:1 on light page */
-  --color-light-muted: #4a5c5c;
-  --color-turquoise-deep: #167886; /* turquoise text on light, 4.5:1+ */
-  --color-mint-deep: #88643c; /* mango darkened for text on light, 4.5:1+ */
-  /* Tailor-Made audience wheel: a mango → turquoise sweep across the brand hues. */
-  --color-sage: #9cb983; /* midpoint of mango and mint teal (8.4:1 with near-black) */
-  --color-mint-teal: #3cbc9f; /* logo river (7.7:1 with near-black) */
+  --color-off-white: #f6f2ed; /* snow — text on dark (15:1 on charcoal) */
+  --color-white: #fdfcfa;
+  /* Light surfaces (white sections, light cards and forms) */
+  --color-light-card: #e9eff4; /* snow tinted with sky blue */
+  --color-turquoise-deep: #2f6690; /* glacier blue text on light, 5.3:1+ */
+  --color-mint-deep: #9a5a32; /* alpenglow darkened for text on light, 4.6:1+ */
+  /* Tailor-Made audience wheel: an alpenglow → glacier sweep, peak to sky. */
+  --color-sage: #dcae9c; /* sunlit granite (9.3:1 with near-black) */
+  --color-mint-teal: #b3c8da; /* snow in shade (10.8:1 with near-black) */
 
-  /* ── Roles used by components (light mode re-points these in palettes.css) ── */
+  /* ── Roles used by components (white sections re-point these in palettes.css) ── */
   --color-turquoise: var(--color-logo-turquoise); /* links, interactive + selected states */
   --color-mint: var(--color-logo-mint); /* icons, numbers, decorative details (sparingly) */
-  --color-cta: var(--color-brand-turquoise); /* solid button fill, same in both modes */
+  --color-cta: var(--color-alpenglow); /* solid button fill */
   --color-on-cta: var(--color-near-black); /* label on --color-cta; never inverted */
 
   --color-ink: var(--color-charcoal); /* dark background; also text on light (15:1 on off-white) */
@@ -44,7 +45,7 @@
   --color-fog: var(--color-slate-mist); /* muted text on dark */
   --color-stone: var(--color-off-white); /* light section background */
   --color-limestone: var(--color-white); /* lightest surface (form panels) */
-  --color-bark: #485f5e; /* muted text on light (6:1+ on off-white) */
+  --color-bark: #4a5a68; /* muted text on light (6.9:1 on white) */
   --color-error: #9a3b1f; /* form errors on light panels (6.9:1 on white) */
 
   /* Typography */
