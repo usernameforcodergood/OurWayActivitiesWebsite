@@ -7,12 +7,14 @@ import type { PublicJourney } from "@/lib/cms/types";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SectionTitle, type Surface } from "@/components/ui/SectionTitle";
 import { JourneyCard } from "@/components/journeys/JourneyCard";
+import { MapBackdrop } from "./MapBackdrop";
 
-/** Homepage: the latest trips that really took place. Renders nothing until one is published. */
+/** Homepage: the latest trips that really took place, over the hand-drawn map. Renders nothing until one is published. */
 export function JourneysTeaser({ items, locale, t, surface = "primary" }: { items: PublicJourney[]; locale: Locale; t: Dictionary["journeys"]; surface?: Surface }) {
   if (!items.length) return null;
   return (
-    <section aria-labelledby="journeys-title" data-surface={surface} className="section-y bg-ink text-bone">
+    <section aria-labelledby="journeys-title" data-surface={surface} className="section-y relative isolate bg-ink text-bone">
+      <MapBackdrop route="stops" seed={3} className="absolute inset-0 -z-10" />
       <div className="container-x">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>

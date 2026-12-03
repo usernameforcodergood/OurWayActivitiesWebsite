@@ -11,6 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { TextReveal } from "@/components/animations/TextReveal";
 import { ExperienceBrowser } from "@/components/activities/ExperienceBrowser";
 import { CTASection } from "@/components/sections/CTASection";
+import { MapBackdrop } from "@/components/sections/MapBackdrop";
 import { pad } from "@/lib/utils";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/activities">): Promise<Metadata> {
@@ -43,7 +44,9 @@ export default async function ActivitiesPage({ params }: PageProps<"/[locale]/ac
       />
 
       {list.length > 0 && (
-        <section aria-labelledby="list-title" className="section-y bg-ink text-bone">
+        <section aria-labelledby="list-title" className="section-y relative isolate bg-ink text-bone">
+          {/* The hand-drawn map: its route runs through the excursion photos like stops on a trail. */}
+          <MapBackdrop route="stops" seed={2} className="absolute inset-0 -z-10" />
           <div className="container-x">
             <SectionLabel className="text-fog">{a.listTitle}</SectionLabel>
             <h2 id="list-title" className="sr-only">

@@ -42,7 +42,7 @@ export function ExperienceCard({
             imgClassName="transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.05]"
           />
         ) : (
-          <div className={`flex items-center justify-center bg-moss ${wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"}`}>
+          <div data-map-stop className={`flex items-center justify-center bg-moss ${wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"}`}>
             <ImageOff aria-hidden className="size-8 text-fog/50" />
           </div>
         )}

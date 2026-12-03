@@ -8,17 +8,20 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionTitle, type Surface } from "@/components/ui/SectionTitle";
 import { ExperienceCard } from "@/components/activities/ExperienceCard";
+import { MapBackdrop } from "./MapBackdrop";
 
 /**
  * Homepage section 3: the next real excursions, always directly after the
  * Philosophy section. With nothing scheduled it stays in place with an honest
  * "being prepared" note instead of disappearing (which would move the next
- * section up next to the Philosophy).
+ * section up next to the Philosophy). Behind it, the hand-drawn map, its
+ * route running through the excursion photos like stops on a trail.
  */
 export function FeaturedExcursions({ items, locale, t, surface = "primary" }: { items: PublicExcursion[]; locale: Locale; t: Dictionary; surface?: Surface }) {
   const f = t.home.featured;
   return (
-    <section aria-labelledby="featured-title" data-surface={surface} className="section-y bg-ink text-bone">
+    <section aria-labelledby="featured-title" data-surface={surface} className="section-y relative isolate bg-ink text-bone">
+      <MapBackdrop route="stops" seed={1} className="absolute inset-0 -z-10" />
       <div className="container-x">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>

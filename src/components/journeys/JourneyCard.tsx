@@ -23,7 +23,7 @@ export function JourneyCard({ journey, locale, t }: { journey: PublicJourney; lo
               imgClassName="transition-transform duration-[1.4s] ease-out-expo group-hover:scale-[1.05]"
             />
           ) : (
-            <div className="flex aspect-[4/5] items-center justify-center bg-moss">
+            <div data-map-stop className="flex aspect-[4/5] items-center justify-center bg-moss">
               <ImageOff aria-hidden className="size-8 text-fog/50" />
             </div>
           )}

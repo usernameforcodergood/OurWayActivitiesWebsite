@@ -8,6 +8,7 @@ import { getPublishedJourneys } from "@/lib/cms/journeys";
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
 import { JourneyBrowser } from "@/components/journeys/JourneyBrowser";
+import { MapBackdrop } from "@/components/sections/MapBackdrop";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/journeys">): Promise<Metadata> {
   const { locale } = await params;
@@ -26,7 +27,8 @@ export default async function JourneysPage({ params }: PageProps<"/[locale]/jour
   return (
     <>
       <PageHero locale={locale} eyebrow={j.label} title={j.title} lead={j.intro} image={items[0]?.cover ?? "ridgeAutumn"} />
-      <section aria-labelledby="journeys-list" className="section-y bg-ink text-bone">
+      <section aria-labelledby="journeys-list" className="section-y relative isolate bg-ink text-bone">
+        <MapBackdrop route="stops" seed={4} className="absolute inset-0 -z-10" />
         <div className="container-x">
           <h2 id="journeys-list" className="sr-only">
             {j.title}

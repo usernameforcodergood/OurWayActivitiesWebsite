@@ -3,14 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
-
-/**
- * Dark green from the palette: the brand deep teal (moss) lifted a little
- * towards the section's muted text, so it reads on the dark lagoon surface and
- * turns into a deep teal-green on light surfaces (both are role tokens, so it
- * follows the light/dark palette and data-surface automatically).
- */
-const TRAIL_COLOR = "color-mix(in oklab, var(--color-moss) 65%, var(--color-fog))";
+import { TRAIL_COLOR } from "./mapArt";
 
 /**
  * A stretch of dashed trail between two blocks of the "Explore" chapter: its
