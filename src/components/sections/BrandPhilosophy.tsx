@@ -56,7 +56,7 @@ export function BrandPhilosophy({ locale, t, surface = "primary" }: Props) {
         <div
           aria-labelledby="the-way-title"
           role="group"
-          className="relative isolate mt-6 border-t border-bone/10 pt-14 md:col-span-12 md:mt-10 md:pt-20"
+          className="relative isolate mt-6 border-t border-bone/10 py-20 md:col-span-12 md:mt-10 md:py-32"
         >
           {/* The open road sits behind the spread, full-bleed and faded into the ink on every edge. */}
           <div
@@ -80,7 +80,7 @@ export function BrandPhilosophy({ locale, t, surface = "primary" }: Props) {
               </span>
             ))}
           </SectionTitle>
-          <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-12 md:gap-8">
+          <div className="mt-12 grid gap-8 md:mt-20 md:grid-cols-12 md:gap-8">
             <p className="border-l-2 border-turquoise/70 pl-6 font-display text-xl leading-snug text-bone md:col-span-6 md:col-start-2 md:pl-8 md:text-2xl">
               {t.wayBody[0]}
             </p>
