@@ -476,6 +476,62 @@ export const media = {
       en: "A group of hikers smiles on a small wooden bridge in the forest",
     },
   },
+
+  // Home hero slideshow (after heroWalker), in the order they rotate.
+  owAlpineLake: {
+    src: "/images/ourway/alpine-lake-camp.jpg",
+    width: 1500,
+    height: 1500,
+    alt: {
+      el: "Σκηνές στην όχθη αλπικής λίμνης, κάτω από βραχώδη κορυφή με χιόνι και καταπράσινες πλαγιές",
+      en: "Tents on the shore of an alpine lake beneath a rocky, snow-streaked peak and green slopes",
+    },
+  },
+  owOlympusCloud: {
+    src: "/images/ourway/olympus-refuge-clouds.jpg",
+    width: 1920,
+    height: 1280,
+    alt: {
+      el: "Μικρό καταφύγιο στο οροπέδιο του Ολύμπου, μπροστά σε τεράστιο βραχώδη τοίχο τυλιγμένο στα σύννεφα",
+      en: "A small refuge on Olympus' high plateau, in front of a vast rock wall wrapped in cloud",
+    },
+  },
+  owGorgeBridge: {
+    src: "/images/ourway/gorge-footbridge.jpg",
+    width: 1920,
+    height: 1080,
+    alt: {
+      el: "Δύο πεζοπόροι με σακίδια περνούν ξύλινη γέφυρα μέσα σε καταπράσινο φαράγγι",
+      en: "Two hikers with backpacks cross a wooden footbridge in a lush green gorge",
+    },
+  },
+  owOlympusSunset: {
+    src: "/images/ourway/olympus-sunset-terrace.jpg",
+    width: 1200,
+    height: 751,
+    alt: {
+      el: "Πεζοπόρος στη βεράντα καταφυγίου κοιτάζει τη Στεφάνη του Ολύμπου να κοκκινίζει στο ηλιοβασίλεμα",
+      en: "A hiker on a refuge terrace watches Olympus' Stefani peak glow red at sunset",
+    },
+  },
+  owVikos: {
+    src: "/images/ourway/vikos-gorge.jpg",
+    width: 2000,
+    height: 1500,
+    alt: {
+      el: "Βαθύ φαράγγι με κάθετα βράχια και πυκνή βλάστηση, από ψηλά",
+      en: "A deep gorge with sheer cliffs and dense vegetation, seen from above",
+    },
+  },
+  owSnowRange: {
+    src: "/images/ourway/snow-range-clouds.webp",
+    width: 1800,
+    height: 1200,
+    alt: {
+      el: "Χιονισμένη οροσειρά με δασωμένες πλαγιές που υψώνεται πάνω από θάλασσα σύννεφων",
+      en: "A snow-covered mountain range with forested slopes rising above a sea of clouds",
+    },
+  },
 } satisfies Record<string, MediaItem>;
 
 export type MediaKey = keyof typeof media;

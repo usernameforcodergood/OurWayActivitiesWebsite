@@ -149,6 +149,49 @@ html.js-motion [data-anim="hide"] {
   }
 }
 
+/* Home hero slideshow: each photo drifts slowly closer while it is on screen
+   (Hero.tsx: hold 7 s + fade 2 s). Reduced motion keeps the photo still. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-drift {
+    animation: hero-drift 9s linear forwards;
+  }
+}
+
+/* Soft ink glow behind the hero title, faded in (Hero.tsx `shade`) only over
+   bright photos so the white and accent lines stay legible. */
+.hero-text-shade {
+  background: radial-gradient(
+    ellipse 75% 55% at 22% 66%,
+    color-mix(in srgb, var(--color-ink) 70%, transparent),
+    color-mix(in srgb, var(--color-ink) 30%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* The same, close around the title's letters: on while the hero carries
+   data-hero-glow (Hero.tsx, photos with `shade`), fading with the crossfade. */
+.hero-title-glow {
+  text-shadow:
+    0 2px 12px transparent,
+    0 0 32px transparent;
+  transition: text-shadow 2s ease-in-out;
+}
+
+[data-hero-glow] .hero-title-glow {
+  text-shadow:
+    0 2px 12px color-mix(in srgb, var(--color-ink) 55%, transparent),
+    0 0 32px color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
 @keyframes scroll-cue {
   0% {
     transform: translateY(-100%);
