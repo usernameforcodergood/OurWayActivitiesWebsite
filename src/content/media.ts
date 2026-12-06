@@ -19,16 +19,28 @@ export type MediaItem = {
   alt: Record<Locale, string>;
   /** Where the placeholder came from — remove when replaced. */
   source?: string;
+  /**
+   * Attribution the licence requires (Creative Commons). Every item that has one
+   * is listed under "Photographs" on the privacy page.
+   */
+  credit?: {
+    title: Record<Locale, string>;
+    author: string;
+    sourceUrl: string;
+    license: string;
+    licenseUrl: string;
+  };
 };
 
-// Fetch a 2400px master from Unsplash's CDN; next/image then serves resized AVIF/WebP.
-const u = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=max&w=2400&q=80`;
+// Fetch a master (2400px unless asked) from Unsplash's CDN; next/image then serves resized AVIF/WebP.
+const u = (id: string, w = 2400) => `https://images.unsplash.com/photo-${id}?auto=format&fit=max&w=${w}&q=80`;
 
 export const media = {
   heroWalker: {
-    src: u("1501425359013-96058e410cfc"),
-    width: 2400,
-    height: 1587,
+    // 3840px: the hero fills the screen, so 4K and high-DPI screens ask for the largest size.
+    src: u("1501425359013-96058e410cfc", 3840),
+    width: 3840,
+    height: 2539,
     alt: {
       el: "Ένας άνθρωπος με σακίδιο στέκεται σε πλαγιά και κοιτάζει τις οροσειρές στον ορίζοντα",
       en: "A person with a backpack stands on a slope looking out over layered mountain ranges",
@@ -477,60 +489,93 @@ export const media = {
     },
   },
 
-  // Home hero slideshow (after heroWalker), in the order they rotate.
-  owAlpineLake: {
-    src: "/images/ourway/alpine-lake-camp.jpg",
-    width: 1500,
-    height: 1500,
+  // Home hero slideshow (after heroWalker; Hero.tsx sets the order). Each file is the largest
+  // original that could be found (capped at 3840px wide); `source` records where it came from.
+  owDrakolimni: {
+    src: "/images/ourway/drakolimni-tymfi.jpg",
+    width: 3840,
+    height: 2560,
     alt: {
-      el: "Σκηνές στην όχθη αλπικής λίμνης, κάτω από βραχώδη κορυφή με χιόνι και καταπράσινες πλαγιές",
-      en: "Tents on the shore of an alpine lake beneath a rocky, snow-streaked peak and green slopes",
+      el: "Πεζοπόρος κάθεται στην όχθη της Δρακόλιμνης της Τύμφης, ενώ μια παρέα περπατά στο χιόνι και καθρεφτίζεται στο νερό κάτω από χιονισμένη κορυφή",
+      en: "A hiker sits on the shore of Tymfi's Dragon Lake while a group walks across the snow, reflected in the water beneath a snowy peak",
+    },
+    source: "Wikimedia Commons, Argiriskaramouzas, CC BY-SA 4.0 (credit required)",
+    credit: {
+      title: { el: "Δρακόλιμνη της Τύμφης", en: "Dragon Lake, Mount Tymfi" },
+      author: "Argiriskaramouzas",
+      sourceUrl:
+        "https://commons.wikimedia.org/wiki/File:DSC_3603_%CE%B4%CF%81%CE%B1%CE%BA%CE%BF%CE%BB%CE%B9%CE%BC%CE%BD%CE%B7_%CF%84%CF%85%CE%BC%CF%86%CE%B7_2016.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     },
   },
   owOlympusCloud: {
     src: "/images/ourway/olympus-refuge-clouds.jpg",
-    width: 1920,
-    height: 1280,
+    width: 3840,
+    height: 2560,
     alt: {
       el: "Μικρό καταφύγιο στο οροπέδιο του Ολύμπου, μπροστά σε τεράστιο βραχώδη τοίχο τυλιγμένο στα σύννεφα",
       en: "A small refuge on Olympus' high plateau, in front of a vast rock wall wrapped in cloud",
     },
+    source: "Pexels 12694213, Georgios Parlantzas (Pexels licence)",
   },
-  owGorgeBridge: {
-    src: "/images/ourway/gorge-footbridge.jpg",
-    width: 1920,
-    height: 1080,
+  owStoneBridge: {
+    src: "/images/ourway/stone-bridge-gorge.jpg",
+    width: 3840,
+    height: 2165,
     alt: {
-      el: "Δύο πεζοπόροι με σακίδια περνούν ξύλινη γέφυρα μέσα σε καταπράσινο φαράγγι",
-      en: "Two hikers with backpacks cross a wooden footbridge in a lush green gorge",
+      el: "Πέτρινο τοξωτό γεφύρι πάνω από γαλαζοπράσινο ποτάμι σε φαράγγι με φθινοπωρινά δέντρα, με έναν άνθρωπο όρθιο στην κορυφή του",
+      en: "An arched stone bridge over a blue-green river in an autumn gorge, with a person standing on top",
     },
+    source: "Pexels 13365821, kwnos iv (Pexels licence)",
   },
   owOlympusSunset: {
     src: "/images/ourway/olympus-sunset-terrace.jpg",
-    width: 1200,
-    height: 751,
+    width: 1920,
+    height: 1203,
     alt: {
       el: "Πεζοπόρος στη βεράντα καταφυγίου κοιτάζει τη Στεφάνη του Ολύμπου να κοκκινίζει στο ηλιοβασίλεμα",
       en: "A hiker on a refuge terrace watches Olympus' Stefani peak glow red at sunset",
     },
+    // A 6000 × 3760 original exists on Pixabay but needs a manual download.
+    source: "Pixabay 4187064, johnNaturePhotos / Ioannis Ioannidis (Pixabay licence)",
   },
   owVikos: {
     src: "/images/ourway/vikos-gorge.jpg",
-    width: 2000,
-    height: 1500,
+    width: 3840,
+    height: 2880,
     alt: {
       el: "Βαθύ φαράγγι με κάθετα βράχια και πυκνή βλάστηση, από ψηλά",
       en: "A deep gorge with sheer cliffs and dense vegetation, seen from above",
     },
+    source: "Wikimedia Commons, Juggertrout, CC BY 4.0 (credit required)",
+    credit: {
+      title: { el: "Το φαράγγι του Βίκου από το χωριό Βίκος", en: "Vikos Gorge from Vikos village" },
+      author: "Juggertrout",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:View_of_vikos_gorge_from_vikos_village.jpg",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+    },
   },
   owSnowRange: {
-    src: "/images/ourway/snow-range-clouds.webp",
-    width: 1800,
-    height: 1200,
+    src: "/images/ourway/snow-range-clouds.jpg",
+    width: 3840,
+    height: 2560,
     alt: {
       el: "Χιονισμένη οροσειρά με δασωμένες πλαγιές που υψώνεται πάνω από θάλασσα σύννεφων",
       en: "A snow-covered mountain range with forested slopes rising above a sea of clouds",
     },
+    source: "Unsplash AKrV19FsMFg, Jason Blackeye (Unsplash licence)",
+  },
+  owRefugeTerrace: {
+    src: "/images/ourway/olympus-refuge-terrace.jpg",
+    width: 3840,
+    height: 2560,
+    alt: {
+      el: "Άντρας ακουμπά στο ξύλινο κάγκελο ενός ορεινού καταφυγίου και κοιτάζει τα σύννεφα πάνω από τις κορυφές",
+      en: "A man leans on the wooden rail of a mountain refuge, looking out at clouds over the peaks",
+    },
+    source: "Pexels 13637148, Georgios Parlantzas (Pexels licence)",
   },
 } satisfies Record<string, MediaItem>;
 

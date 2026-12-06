@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { routes } from "@/i18n/routes";
 import { buildMetadata } from "@/lib/metadata";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { media, type MediaItem } from "@/content/media";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/privacy">): Promise<Metadata> {
   const { locale } = await params;
@@ -18,6 +19,8 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   const p = (await getDictionary(locale)).privacy;
+  // Photos whose licence requires attribution (see `credit` in media.ts).
+  const credits = (Object.values(media) as MediaItem[]).flatMap((m) => (m.credit ? [m.credit] : []));
 
   return (
     <article className="bg-ink pb-[var(--section-y)] pt-[calc(var(--header-h)+5rem)] text-bone">
@@ -35,6 +38,25 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
               <p className="mt-4 leading-relaxed text-bone/80">{s.body}</p>
             </section>
           ))}
+          {credits.length > 0 && (
+            <section>
+              <h2 className="text-display-sm">{p.photoCredits.title}</h2>
+              <p className="mt-4 leading-relaxed text-bone/80">{p.photoCredits.intro}</p>
+              <ul className="mt-4 space-y-2 leading-relaxed text-bone/80">
+                {credits.map((c) => (
+                  <li key={c.sourceUrl}>
+                    <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                      {c.title[locale]}
+                    </a>
+                    {`. ${p.photoCredits.by} ${c.author}, `}
+                    <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer license" className="underline underline-offset-4">
+                      {c.license}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
     </article>

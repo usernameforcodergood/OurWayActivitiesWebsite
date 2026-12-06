@@ -479,7 +479,12 @@
         "title": "Your rights",
         "body": "You have the right to access, rectify, erase, restrict, port and object to the processing of your data. To exercise them, contact us through the contact page. You can also lodge a complaint with the Hellenic Data Protection Authority (www.dpa.gr)."
       }
-    ]
+    ],
+    "photoCredits": {
+      "title": "Photographs",
+      "intro": "Some photographs on this website are used under a Creative Commons licence. We have only resized and cropped them.",
+      "by": "Photo:"
+    }
   },
   "footer": {
     "tagline": "Experience the place, not just the view.",

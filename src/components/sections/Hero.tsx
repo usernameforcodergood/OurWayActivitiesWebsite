@@ -27,18 +27,22 @@ type Props = { locale: Locale; t: Dictionary["home"]["hero"] };
 const ALPENGLOW = "var(--color-logo-mint)";
 type Slide = { key: MediaKey; focus: string; accent?: string; shade?: number };
 const SLIDES: Slide[] = [
+  // Mountain-peak photos alternate with the others (route, culture, people), and the
+  // two "person on a refuge terrace" shots are kept apart.
   { key: "heroWalker", focus: "50% 40%" },
-  { key: "owAlpineLake", focus: "50% 45%", accent: ALPENGLOW, shade: 1 },
-  { key: "owOlympusCloud", focus: "40% 60%", accent: ALPENGLOW },
-  { key: "owGorgeBridge", focus: "56% 50%" },
   { key: "owOlympusSunset", focus: "42% 50%" },
+  { key: "owStoneBridge", focus: "50% 62%" },
+  { key: "owOlympusCloud", focus: "40% 60%", accent: ALPENGLOW },
   { key: "owVikos", focus: "50% 45%", accent: ALPENGLOW },
+  { key: "owDrakolimni", focus: "64% 60%", accent: ALPENGLOW, shade: 1 },
+  // Anchored to the bottom so his head sits above the title's second line on wide screens.
+  { key: "owRefugeTerrace", focus: "70% 100%" },
   { key: "owSnowRange", focus: "50% 55%" },
 ];
 
 /**
  * Each photograph holds for 7 s (a 2 s crossfade in, then 5 s fully clear),
- * so the whole set of 7 takes under a minute: long enough to take each place in.
+ * so the whole set of 8 takes about a minute: long enough to take each place in.
  * The drift (globals.css .hero-drift) lasts hold + fade, covering the time a
  * photo is on screen including its fade out under the next one.
  */
