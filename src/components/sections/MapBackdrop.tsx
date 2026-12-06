@@ -57,11 +57,14 @@ export type MapRoute = "rows" | "stops";
 
 type Placed = { id: number; glyph: Glyph; x: number; y: number; s: number; flip: boolean };
 
+/** Where the route is along its length (0–1) at each sampled point, and how far down the section that point is. */
+type Progress = { f: number[]; y: number[] };
+
 type Layout = {
   w: number;
   h: number;
   mobile: boolean;
-  route: { d: string; start: Pt; end: Pt } | null;
+  route: { d: string; start: Pt; end: Pt; progress: Progress } | null;
   items: Placed[];
 };
 
@@ -100,8 +103,46 @@ const inside = (a: Box, b: Box) => a[0] >= b[0] && a[2] <= b[2] && a[1] >= b[1] 
 
 const round = (n: number) => Math.round(n * 10) / 10;
 
-const boxes = (els: Iterable<Element>, root: HTMLElement) =>
-  [...els].map((el) => boxOf(el, root)).filter((b): b is Box => !!b && b[2] - b[0] > 1 && b[3] - b[1] > 1);
+const valid = (b: Box | null): b is Box => !!b && b[2] - b[0] > 1 && b[3] - b[1] > 1;
+
+const boxes = (els: Iterable<Element>, root: HTMLElement) => [...els].map((el) => boxOf(el, root)).filter(valid);
+
+/**
+ * The part of a photo that actually shows: the box of the nearest ancestor
+ * that clips it. Parallax and zoom make the img itself larger than its frame.
+ */
+function shownBox(img: Element, root: HTMLElement): Box | null {
+  for (let e = img.parentElement; e && e !== root; e = e.parentElement) {
+    const cs = getComputedStyle(e);
+    if (cs.overflowX !== "visible" || cs.overflowY !== "visible") return boxOf(e, root);
+  }
+  return boxOf(img, root);
+}
+
+/**
+ * A block of copy narrowed to where its lines of text actually run: a
+ * heading's own box spans the whole container, leaving the space beside a
+ * short title needlessly empty.
+ */
+function textBox(el: Element, root: HTMLElement): Box | null {
+  const b = boxOf(el, root);
+  if (!b) return null;
+  const r = el.getBoundingClientRect();
+  const range = document.createRange();
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (!n.textContent?.trim()) continue;
+    range.selectNodeContents(n);
+    for (const q of range.getClientRects()) {
+      if (!q.width) continue;
+      lo = Math.min(lo, q.left);
+      hi = Math.max(hi, q.right);
+    }
+  }
+  return hi > lo ? [b[0] + Math.max(0, lo - r.left), b[1], Math.min(b[2], b[0] + hi - r.left), b[3]] : b;
+}
 
 /** The copy and controls of a section: every element with text of its own (its block, for inline text), and form controls. */
 function copyOf(root: HTMLElement, skip: Element) {
@@ -136,38 +177,150 @@ function photosOf(root: HTMLElement, skip: Element) {
  * "rows": a route that starts under the heading, then runs beside each
  * block's text (in the gutter towards the photo; along the edge on phones)
  * and swings across between blocks. One stretch of scenery per block.
+ *
+ * It never passes under a photo. Each block's lane is the spot beside the
+ * copy with the longest clear run down past the block's photos (a detail
+ * photo hanging below included), so the swing to the next block crosses only
+ * open ground. Where a photo stands across the lane, the lane stops above it:
+ * in the last block (the layered one) the route ends there with the X; before
+ * that, it steps sideways through the gap above the photo and goes on down
+ * past its far side (or, with no gap clear, ends there too).
  */
 function rowsPlan(root: HTMLElement, w: number, h: number, mobile: boolean) {
   const rows = [...root.querySelectorAll<HTMLElement>("[data-map-row]")];
+  const lane = mobile ? 4 : 20;
   const pts: Pt[] = [];
   const push = (p: Pt) => {
     const last = pts.at(-1);
     if (!last || p[1] > last[1] + 12) pts.push([round(p[0]), round(p[1])]);
   };
   const tops: number[] = [];
-  rows.forEach((row, i) => {
+  const photos: Box[] = [];
+  let last: { x: number; rb: Box; pad: number; cut: boolean } | null = null;
+  let ended = false;
+  for (const [i, row] of rows.entries()) {
     const rb = boxOf(row, root);
     const t = boxOf(row.querySelector("[data-map-text]"), root);
-    if (!rb || !t) return;
+    if (!rb || !t) continue;
     tops.push(rb[1]);
+    const shown = [...row.querySelectorAll("img")].map((el) => shownBox(el, root)).filter(valid);
+    photos.push(...shown);
+    // Past the end of the route, blocks still get their scenery, kept off their photos.
+    if (ended) continue;
     const textRight = (t[0] + t[2]) / 2 > w / 2;
-    const x = mobile ? (i % 2 === 0 ? t[0] / 2 : (t[2] + w) / 2) : textRight ? t[0] - 48 : t[2] + 48;
+    const s = t[1] - 28;
+    const floor = Math.max(t[3], ...shown.map((p) => p[3])) + 28;
+    const across = (x: number) => shown.filter((p) => p[0] < x + lane && p[2] > x - lane);
+    // How far a lane at x runs down from the top of the copy before a photo stands across it.
+    const reach = (x: number) => {
+      const ahead = across(x).filter((p) => p[3] > s);
+      return ahead.some((p) => p[1] <= s) ? 0 : Math.min(floor, ...ahead.map((p) => p[1] - 28)) - s;
+    };
+
+    let x: number;
+    if (mobile) x = i % 2 === 0 ? t[0] / 2 : (t[2] + w) / 2;
+    else {
+      // Beside the copy, towards the photos: about 48px out, but wherever the lane runs furthest.
+      x = textRight ? t[0] - 48 : t[2] + 48;
+      let best = -Infinity;
+      for (let d = 28; d <= 200; d += 4) {
+        const cx = textRight ? t[0] - d : t[2] + d;
+        const score = reach(cx) - Math.abs(d - 48) * 0.5;
+        if (score > best) [best, x] = [score, cx];
+      }
+    }
+
+    const blockers = across(x);
+    const top = Math.max(Math.min(t[1], ...shown.map((p) => p[1])) - 28, ...blockers.filter((p) => p[3] <= s).map((p) => p[3] + 28));
+    const below = blockers.filter((p) => p[1] > s).sort((p, q) => p[1] - q[1]);
+    const stop = Math.min(Infinity, ...below.map((p) => p[1] - 28));
+    const bottom = Math.min(floor, stop);
+    const mid = (t[1] + t[3]) / 2;
+
+    // A photo stops the lane short (on narrower screens the detail photo
+    // hanging into the gutter leaves no clear lane): a lane just past one side
+    // of it, reached along the gap above it, that runs clear down to the floor.
+    const aside = () => {
+      const [b] = below;
+      const sides = [b[0] - 36, b[2] + 36].sort((p, q) => Math.abs(p - x) - Math.abs(q - x));
+      return sides.find((nx) => {
+        if (nx < 12 || nx > w - 12) return false;
+        const step: Box = [Math.min(x, nx), bottom - 20, Math.max(x, nx), bottom + 20];
+        const run: Box = [nx - lane, bottom, nx + lane, floor];
+        return ![...shown, t].some((p) => overlaps(step, p, 0) || overlaps(run, p, 0));
+      });
+    };
+
     const style = getComputedStyle(row);
     if (i === 0) push([x, rb[1] + (parseFloat(style.paddingTop) || 0) * 0.55]);
-    push([x, t[1] - 28]);
-    if (!mobile) push([x + (textRight ? -10 : 10), (t[1] + t[3]) / 2]);
-    push([x, t[3] + 28]);
-    if (i === rows.length - 1) {
-      push([mobile ? w / 2 : x + 72, rb[3] - (parseFloat(style.paddingBottom) || 0) * 0.5]);
+    else push([x, top]);
+    push([x, s]);
+    if (!mobile && mid < bottom - 40) push([x + (textRight ? -10 : 10), mid]);
+    push([x, Math.min(t[3] + 28, bottom)]);
+    push([x, bottom]);
+    let cut = stop < floor;
+    if (cut && i < rows.length - 1) {
+      const nx = aside();
+      if (nx !== undefined) {
+        // Sideways, so not through push (which only takes points further down).
+        pts.push([round(nx), round(bottom)]);
+        push([nx, floor]);
+        x = nx;
+        cut = false;
+      }
     }
-  });
-  if (pts.length < 2) return null;
+    last = { x, rb, pad: parseFloat(style.paddingBottom) || 0, cut };
+    // No way past the photo: the route ends above it, with the X, rather than run under it.
+    ended = cut;
+  }
+  if (pts.length < 2 || !last) return null;
+
+  let segs: Seg[];
+  if (last.cut) {
+    // Stopped by a photo: end a little higher, so the X keeps clear of it even as it drifts (parallax).
+    const end = pts.pop()!;
+    push([end[0], end[1] - 32]);
+    segs = curveThrough(pts);
+  } else {
+    // A last flourish into the open space under the final block, if the way there is clear.
+    const { x, rb, pad } = last;
+    const tail: Pt = [round(mobile ? w / 2 : x + 72), round(rb[3] - pad * 0.5)];
+    segs = curveThrough([...pts, tail]);
+    const blocked = samplePoints(segs.slice(-2), 16, true).some((p) => photos.some((b) => near(p, b, 8)));
+    if (blocked || tail[1] <= pts.at(-1)![1] + 12) segs = curveThrough(pts);
+    else pts.push(tail);
+  }
+
   return {
-    segs: curveThrough(pts),
+    segs,
     start: pts[0],
     end: pts.at(-1)!,
+    photos,
     bands: tops.map((y0, i): [number, number] => [i === 0 ? 0 : y0, tops[i + 1] ?? h]),
   };
+}
+
+/** For each sampled point of the route: how far along it is (0–1) and how far down the section. */
+function progressOf(segs: Seg[]): Progress {
+  const pts = samplePoints(segs, 8, true);
+  const f = [0];
+  let total = 0;
+  for (let i = 1; i < pts.length; i++) {
+    total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    f.push(total);
+  }
+  return { f: f.map((v) => round((v / (total || 1)) * 1000) / 1000), y: pts.map((p) => round(p[1])) };
+}
+
+/** How much of the route (0–1) lies above `y`: drawn up to the first point that goes below it. */
+function drawnTo({ f, y }: Progress, target: number) {
+  for (let i = 0; i < y.length; i++) {
+    if (y[i] <= target) continue;
+    if (i === 0) return 0;
+    const t = (target - y[i - 1]) / (y[i] - y[i - 1] || 1);
+    return f[i - 1] + (f[i] - f[i - 1]) * Math.min(1, Math.max(0, t));
+  }
+  return 1;
 }
 
 /**
@@ -238,7 +391,11 @@ function planMap(root: HTMLElement, skip: Element, kind: MapRoute, seed: number)
     if (!plan) return null;
     route = plan;
     bands = plan.bands;
-    hard = boxes(root.querySelectorAll("[data-map-avoid], [data-map-text], img"), root);
+    hard = [
+      ...[...root.querySelectorAll("[data-map-avoid]")].map((el) => textBox(el, root)).filter(valid),
+      ...boxes(root.querySelectorAll("[data-map-text]"), root),
+      ...plan.photos,
+    ];
   } else {
     soft = photosOf(root, skip);
     hard = copyOf(root, skip).filter((c) => !soft.some((p) => inside(c, p)));
@@ -276,11 +433,14 @@ function planMap(root: HTMLElement, skip: Element, kind: MapRoute, seed: number)
 
   bands.forEach(([y0, y1], i) => {
     const theme = THEMES[(i + seed) % THEMES.length];
+    // Taller stretches get more scenery, so no part of a long section is left bare.
+    const more = Math.min(2.5, Math.max(1, (y1 - y0) / (mobile ? 560 : 800)));
     for (const tier of TIERS) {
       const list = theme[tier.key];
-      const max = tier.max[mobile ? 0 : 1];
+      const max = Math.round(tier.max[mobile ? 0 : 1] * more);
+      const tries = Math.round(tier.tries * more);
       let n = 0;
-      for (let k = 0; k < tier.tries && n < max; k++) {
+      for (let k = 0; k < tries && n < max; k++) {
         const glyph = GLYPHS[list[Math.floor(rnd() * list.length)]];
         const s = scale * (tier.size[0] + rnd() * (tier.size[1] - tier.size[0]));
         const flip = rnd() < 0.5;
@@ -304,7 +464,7 @@ function planMap(root: HTMLElement, skip: Element, kind: MapRoute, seed: number)
     w,
     h,
     mobile,
-    route: route && { d: pathOf(route.segs), start: route.start, end: route.end },
+    route: route && { d: pathOf(route.segs), start: route.start, end: route.end, progress: progressOf(route.segs) },
     items,
   };
 }
@@ -318,8 +478,8 @@ function planMap(root: HTMLElement, skip: Element, kind: MapRoute, seed: number)
  * Fills the section (absolutely positioned, behind its content: the section
  * needs `relative isolate`, this `absolute inset-0 -z-10`). Re-planned
  * whenever the section changes size. While scrolling, the glyphs pop up as
- * they come into view and the route draws itself along; with reduced motion
- * it is all simply there.
+ * they come into view and the route draws itself along with the screen (and
+ * withdraws when scrolling back up); with reduced motion it is all simply there.
  */
 export function MapBackdrop({ className, route = "rows", seed = 0 }: { className?: string; route?: MapRoute; seed?: number }) {
   const box = useRef<HTMLDivElement>(null);
@@ -372,23 +532,42 @@ export function MapBackdrop({ className, route = "rows", seed = 0 }: { className
             gsap.to(batch, { scale: 1, duration: 0.7, ease: "back.out(1.8)", stagger: 0.05, overwrite: true }),
         });
         if (!map.route) return;
-        gsap.fromTo(
-          reveal.current,
-          { strokeDasharray: "1 1.01", strokeDashoffset: 1 },
-          {
-            strokeDashoffset: 0,
-            ease: "none",
-            scrollTrigger: { trigger: svg.current, start: "top 60%", end: "bottom 75%", scrub: 0.6 },
-          },
-        );
-        gsap.from(cross.current, {
-          scale: 0,
-          rotate: -45,
-          transformOrigin: "50% 50%",
-          duration: 0.9,
-          ease: "back.out(2)",
-          scrollTrigger: { trigger: cross.current, start: "top 80%", toggleActions: "play none none none" },
+        // The route is drawn down to a line 72% of the way down the screen, so
+        // the part in view is always there (a scrub over the whole section ran
+        // ahead of or behind what was on screen). Scrolling back up, it
+        // withdraws the same way, and the X goes with it.
+        const { progress } = map.route;
+        // Animated as attributes: as CSS, GSAP rounds pixel values, and on a pathLength of 1 that leaves only 0 or 1.
+        gsap.set(reveal.current, { attr: { "stroke-dasharray": "1 1.01", "stroke-dashoffset": 1 } });
+        gsap.set(cross.current, { scale: 0, rotate: -45, transformOrigin: "50% 50%" });
+        const drawTo = (offset: number) =>
+          gsap.to(reveal.current, { attr: { "stroke-dashoffset": offset }, duration: 0.8, ease: "power2.out", overwrite: true });
+        let drawn = 0;
+        let crossed = false;
+        const update = () => {
+          const el = svg.current;
+          if (!el) return;
+          const f = drawnTo(progress, window.innerHeight * 0.72 - el.getBoundingClientRect().top);
+          if (Math.abs(f - drawn) < 0.0005) return;
+          drawn = f;
+          drawTo(1 - f);
+          if (!crossed && f > 0.995) {
+            crossed = true;
+            gsap.to(cross.current, { scale: 1, rotate: 0, duration: 0.9, delay: 0.3, ease: "back.out(2)", overwrite: true });
+          } else if (crossed && f < 0.99) {
+            crossed = false;
+            gsap.to(cross.current, { scale: 0, rotate: -45, duration: 0.4, ease: "power2.in", overwrite: true });
+          }
+        };
+        ScrollTrigger.create({
+          trigger: svg.current,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: update,
+          onRefresh: update,
+          onLeave: update,
         });
+        update();
       });
       return () => mm.revert();
     },

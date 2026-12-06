@@ -567,16 +567,6 @@ export const media = {
     },
     source: "Unsplash AKrV19FsMFg, Jason Blackeye (Unsplash licence)",
   },
-  owRefugeTerrace: {
-    src: "/images/ourway/olympus-refuge-terrace.jpg",
-    width: 3840,
-    height: 2560,
-    alt: {
-      el: "Άντρας ακουμπά στο ξύλινο κάγκελο ενός ορεινού καταφυγίου και κοιτάζει τα σύννεφα πάνω από τις κορυφές",
-      en: "A man leans on the wooden rail of a mountain refuge, looking out at clouds over the peaks",
-    },
-    source: "Pexels 13637148, Georgios Parlantzas (Pexels licence)",
-  },
 } satisfies Record<string, MediaItem>;
 
 export type MediaKey = keyof typeof media;
