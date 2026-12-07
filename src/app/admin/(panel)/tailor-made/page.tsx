@@ -80,7 +80,7 @@ export default async function TailorMadeRequestsPage({ searchParams }: PageProps
               <option value="status">{`${t.common.sortBy}: ${P.sortStatus}`}</option>
             </select>
           </div>
-          <button type="submit" className="min-h-10 rounded-lg bg-forest px-4 text-sm font-semibold text-bone hover:bg-moss">
+          <button type="submit" className="min-h-10 rounded-full bg-ink px-4 text-sm font-semibold text-bone hover:bg-deep-teal">
             {P.filter}
           </button>
         </form>

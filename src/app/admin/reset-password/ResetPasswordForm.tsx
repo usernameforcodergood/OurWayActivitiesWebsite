@@ -84,7 +84,7 @@ export function ResetPasswordForm({ lang, tokenHash, verified }: { lang: AuthLan
         </p>
         <Link
           href={withLang("/admin/forgot-password", lang)}
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-forest px-4 py-2.5 font-semibold text-bone transition hover:bg-moss"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-4 py-2.5 font-semibold text-bone transition hover:bg-deep-teal"
         >
           {s.requestNew}
         </Link>
@@ -152,7 +152,7 @@ export function ResetPasswordForm({ lang, tokenHash, verified }: { lang: AuthLan
         type="submit"
         disabled={pending}
         aria-busy={pending || undefined}
-        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-forest px-4 py-2.5 font-semibold text-bone transition hover:bg-moss disabled:opacity-60"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 font-semibold text-bone transition hover:bg-deep-teal disabled:opacity-60"
       >
         <KeyRound aria-hidden className="size-4" />
         {pending ? s.submitting : s.submit}

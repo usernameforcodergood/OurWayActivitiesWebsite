@@ -23,7 +23,7 @@ export function AuthPage({
   children: ReactNode;
 }) {
   return (
-    <main lang={lang} className="relative flex min-h-dvh items-center justify-center bg-forest px-4 py-12">
+    <main lang={lang} className="relative flex min-h-dvh items-center justify-center px-4 py-12">
       <nav aria-label={authStrings[lang].langLabel} className="absolute right-4 top-4 flex gap-1 text-xs font-semibold">
         {(["el", "en"] as const).map((l) => (
           <Link
@@ -34,8 +34,8 @@ export function AuthPage({
             aria-current={l === lang ? "true" : undefined}
             className={
               l === lang
-                ? "rounded-md bg-bone/15 px-2 py-1 text-bone"
-                : "rounded-md px-2 py-1 text-fog transition hover:text-bone"
+                ? "rounded-full bg-white/15 px-2.5 py-1 text-bone ring-1 ring-white/20"
+                : "rounded-full px-2.5 py-1 text-fog transition hover:text-bone"
             }
           >
             {l === "el" ? "EL" : "EN"}
@@ -45,14 +45,14 @@ export function AuthPage({
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center text-bone">
           {siteConfig.logo.src && (
-            <span className="mb-5 block size-20 overflow-hidden rounded-full bg-white">
+            <span className="mb-5 block size-20 overflow-hidden rounded-full bg-white ring-4 ring-white/15">
               <Image src={siteConfig.logo.src} alt="OurWay" width={160} height={160} className="size-full object-contain" priority />
             </span>
           )}
           <h1 className="text-2xl font-semibold">{title}</h1>
           {subtitle && <p className="mt-2 text-sm text-fog">{subtitle}</p>}
         </div>
-        <div className="admin-card p-6 sm:p-8">{children}</div>
+        <div className="glass-panel rounded-[1.75rem] p-6 sm:p-8">{children}</div>
       </div>
     </main>
   );

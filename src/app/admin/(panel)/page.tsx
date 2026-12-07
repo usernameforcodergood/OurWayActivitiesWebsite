@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, CalendarClock, CalendarRange, CheckCircle2, ClipboardList, Hourglass, Megaphone, MessageCircleQuestionMark, Plus, Undo2, Upload, Users, Wallet } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, CalendarClock, CalendarRange, CheckCircle2, ClipboardList, Hourglass, Megaphone, MessageCircleQuestionMark, Plus, Undo2, Upload, Users, Wallet } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { athensToday } from "@/lib/cms/public";
 import { fmt, t } from "../_lib/strings";
-import { getDashboardData } from "../_lib/queries";
+import { getDashboardData, nowMs } from "../_lib/queries";
 import { getBookingDashboard } from "../_lib/booking-queries";
 import { BookingStatusBadge, BtnLink, Card, PageHeader, StatusBadge, formatDate, formatDay, formatEurAdmin } from "../_components/ui";
 import { AdminCalendar } from "../_components/AdminCalendar";
@@ -15,13 +15,17 @@ export const instant = false;
 export const metadata: Metadata = { title: t.dashboard.title };
 
 export default async function DashboardPage({ searchParams }: PageProps<"/admin">) {
-  const admin = await requireAdmin();
-  const [today, sp] = await Promise.all([athensToday(), searchParams]);
+  await requireAdmin();
+  const [today, sp, now] = await Promise.all([athensToday(), searchParams, nowMs()]);
   const view = sp.view === "week" ? "week" : "month";
   const anchor = isIsoDate(sp.cal) ? sp.cal : today;
   const addDate = isIsoDate(sp.add) ? sp.add : undefined;
   const [d, b] = await Promise.all([getDashboardData(), getBookingDashboard(today)]);
   const D = t.dashboard;
+  const athens = { timeZone: "Europe/Athens" } as const;
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", ...athens }).format(now));
+  const greeting = hour >= 5 && hour < 12 ? D.morning : D.evening;
+  const dateLabel = new Intl.DateTimeFormat("el-GR", { weekday: "long", day: "numeric", month: "long", ...athens }).format(now);
 
   const stats = [
     { label: D.publishedExcursions, value: d.published, icon: CheckCircle2, href: "/admin/excursions?status=published", sub: `${D.totalExcursions}: ${d.total}` },
@@ -51,7 +55,23 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
 
   return (
     <>
-      <PageHeader title={D.title} description={`${D.hello}, ${admin.email}`} />
+      <PageHeader
+        eyebrow={D.title}
+        title={greeting}
+        description={`${dateLabel.charAt(0).toUpperCase()}${dateLabel.slice(1)} · ${D.summary}`}
+        actions={
+          <>
+            <BtnLink href="/admin/bookings?status=pending" variant="secondary">
+              <Hourglass aria-hidden className="size-4" />
+              {D.viewPending}
+            </BtnLink>
+            <BtnLink href="/admin/excursions/new">
+              <Plus aria-hidden className="size-4" />
+              {D.newExcursion}
+            </BtnLink>
+          </>
+        }
+      />
 
       {b.failures.length > 0 && (
         <div role="alert" className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-950">
@@ -74,25 +94,34 @@ export default async function DashboardPage({ searchParams }: PageProps<"/admin"
         </div>
       )}
 
-      <AdminCalendar view={view} anchor={anchor} today={today} addDate={addDate} />
-
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
         {stats.map(({ label, value, icon: Icon, href, sub, highlight }) => (
           <li key={label}>
             <Link
               href={href}
-              className={`admin-card flex h-full flex-col gap-3 p-5 transition hover:ring-2 hover:ring-turquoise/30 ${highlight ? "ring-2 ring-amber-300" : ""}`}
+              className="admin-card group relative flex h-full flex-col gap-4 p-4 transition sm:p-5 duration-300 ease-out-expo hover:bg-white/85 hover:shadow-[0_22px_44px_-24px_rgb(28_56_80/0.6)] motion-safe:hover:-translate-y-1"
             >
-              <span className="flex items-center justify-between text-sm text-bark">
-                {label}
-                <Icon aria-hidden className="size-5 text-deep-teal" />
+              <span className="flex items-start justify-between gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-turquoise/45 to-turquoise/15 text-deep-teal ring-1 ring-white/80">
+                  <Icon aria-hidden className="size-5" />
+                </span>
+                {highlight ? (
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-right text-[0.68rem] font-semibold leading-tight text-amber-900 ring-1 ring-amber-200 sm:px-2.5">{D.needsAction}</span>
+                ) : (
+                  <ArrowUpRight aria-hidden className="size-4 text-bark/0 transition group-hover:text-bark" />
+                )}
               </span>
-              <span className="text-3xl font-semibold tabular-nums">{value}</span>
-              {sub && <span className="text-xs text-bark">{sub}</span>}
+              <span>
+                <span className="block text-2xl font-semibold leading-none tracking-tight tabular-nums text-ink sm:text-[1.75rem]">{value}</span>
+                <span className="mt-2 block text-sm font-medium text-ink/85">{label}</span>
+                {sub && <span className="mt-0.5 block text-xs text-bark">{sub}</span>}
+              </span>
             </Link>
           </li>
         ))}
       </ul>
+
+      <AdminCalendar view={view} anchor={anchor} today={today} addDate={addDate} />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_18rem]">
         <div className="space-y-6">

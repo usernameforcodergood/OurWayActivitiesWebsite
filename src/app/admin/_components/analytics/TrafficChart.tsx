@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { SeriesPoint } from "../../_lib/analytics-queries";
 import { A } from "../../_lib/analytics-strings";
 import { cn } from "@/lib/utils";
@@ -24,6 +24,7 @@ export function TrafficChart({ points, prev, bucket }: { points: SeriesPoint[]; 
   const [hover, setHover] = useState<number | null>(null);
   const [width, setWidth] = useState(720);
   const box = useRef<HTMLDivElement>(null);
+  const fillId = `traffic-fill-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   useEffect(() => {
     const el = box.current;
@@ -57,7 +58,7 @@ export function TrafficChart({ points, prev, bucket }: { points: SeriesPoint[]; 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label={A.trafficTitle} className="flex flex-wrap gap-1 rounded-lg bg-stone p-1 ring-1 ring-ink/10">
+        <div role="group" aria-label={A.trafficTitle} className="flex flex-wrap gap-1 rounded-full bg-stone/80 p-1 ring-1 ring-ink/10">
           {METRICS.map((m) => (
             <button
               key={m}
@@ -66,7 +67,7 @@ export function TrafficChart({ points, prev, bucket }: { points: SeriesPoint[]; 
               aria-pressed={metric === m}
               onClick={() => setMetric(m)}
               className={cn(
-                "min-h-9 rounded-md px-3 text-sm font-semibold transition",
+                "min-h-9 rounded-full px-3.5 text-sm font-semibold transition",
                 metric === m ? "bg-white text-ink shadow-sm ring-1 ring-ink/10" : "text-bark hover:text-ink",
               )}
             >
@@ -76,7 +77,7 @@ export function TrafficChart({ points, prev, bucket }: { points: SeriesPoint[]; 
         </div>
         <div className="flex items-center gap-4 text-xs text-bark">
           <span className="flex items-center gap-1.5">
-            <span aria-hidden className="h-0.5 w-5 rounded bg-deep-teal" /> {A.current}: <strong className="text-ink">{fmtInt(total)}</strong>
+            <span aria-hidden className="h-0.5 w-5 rounded bg-turquoise-deep" /> {A.current}: <strong className="text-ink">{fmtInt(total)}</strong>
           </span>
           {prev && (
             <span className="flex items-center gap-1.5">
@@ -103,15 +104,21 @@ export function TrafficChart({ points, prev, bucket }: { points: SeriesPoint[]; 
               </text>
             ) : null,
           )}
-          {area && <path d={area} className="fill-turquoise/10" />}
+          <defs>
+            <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stopColor="var(--color-turquoise-deep)" stopOpacity={0.32} />
+              <stop offset="100%" stopColor="var(--color-turquoise-deep)" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+          {area && <path d={area} fill={`url(#${fillId})`} />}
           {old.length > 1 && <path d={line(old)} fill="none" className="stroke-fog" strokeWidth={2} strokeDasharray="5 4" />}
-          {n > 1 && <path d={line(cur)} fill="none" className="stroke-deep-teal" strokeWidth={2.25} strokeLinejoin="round" />}
-          {n === 1 && <circle cx={x(0)} cy={y(cur[0])} r={4} className="fill-deep-teal" />}
+          {n > 1 && <path d={line(cur)} fill="none" className="stroke-turquoise-deep" strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />}
+          {n === 1 && <circle cx={x(0)} cy={y(cur[0])} r={4} className="fill-turquoise-deep" />}
           {hover !== null && (
             <g>
               <line x1={x(hover)} x2={x(hover)} y1={PAD.top} y2={PAD.top + ih} className="stroke-ink/25" />
               {old[hover] !== undefined && <circle cx={x(hover)} cy={y(old[hover])} r={3.5} className="fill-white stroke-fog" strokeWidth={2} />}
-              <circle cx={x(hover)} cy={y(cur[hover])} r={4} className="fill-white stroke-deep-teal" strokeWidth={2.25} />
+              <circle cx={x(hover)} cy={y(cur[hover])} r={4} className="fill-white stroke-turquoise-deep" strokeWidth={2.5} />
             </g>
           )}
           <rect
@@ -128,7 +135,7 @@ export function TrafficChart({ points, prev, bucket }: { points: SeriesPoint[]; 
         {hover !== null && points[hover] && (
           <div
             role="status"
-            className="pointer-events-none absolute top-2 z-10 min-w-40 rounded-lg bg-ink px-3 py-2 text-xs text-bone shadow-lg"
+            className="pointer-events-none absolute top-2 z-10 min-w-40 rounded-xl bg-ink px-3 py-2 text-xs text-bone shadow-lg"
             style={{ left: Math.min(Math.max(0, x(hover) - 80), width - 170) }}
           >
             <p className="font-semibold">{bucketLabel(points[hover].bucket, bucket, true)}</p>

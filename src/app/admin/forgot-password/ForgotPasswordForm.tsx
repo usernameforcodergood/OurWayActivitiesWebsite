@@ -71,7 +71,7 @@ export function ForgotPasswordForm({ lang }: { lang: AuthLang }) {
       <button
         type="submit"
         disabled={pending || state.status === "notConfigured"}
-        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-forest px-4 py-2.5 font-semibold text-bone transition hover:bg-moss disabled:opacity-60"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 font-semibold text-bone transition hover:bg-deep-teal disabled:opacity-60"
       >
         <Mail aria-hidden className="size-4" />
         {pending ? s.submitting : s.submit}

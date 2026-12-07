@@ -3,11 +3,23 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { t } from "../_lib/strings";
 
-export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
+export function PageHeader({
+  title,
+  description,
+  actions,
+  eyebrow,
+}: {
+  title: string;
+  description?: string;
+  actions?: ReactNode;
+  /** Small line above the title (e.g. the page name when the title is a greeting). */
+  eyebrow?: string;
+}) {
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+        {eyebrow && <p className="mb-1 text-xs font-semibold tracking-[0.12em] text-turquoise-deep">{eyebrow}</p>}
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-[2rem] sm:leading-tight">{title}</h1>
         {description && <p className="mt-1.5 max-w-2xl text-sm text-bark">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -16,8 +28,8 @@ export function PageHeader({ title, description, actions }: { title: string; des
 }
 
 const btn = {
-  primary: "bg-forest text-bone hover:bg-moss",
-  secondary: "bg-white text-ink ring-1 ring-ink/15 hover:bg-stone/60",
+  primary: "bg-ink text-bone shadow-[0_8px_20px_-10px_rgb(12_20_27/0.7)] hover:bg-deep-teal",
+  secondary: "bg-white/80 text-ink shadow-sm ring-1 ring-deep-teal/12 hover:bg-white",
   danger: "bg-red-700 text-white hover:bg-red-800",
   ghost: "text-ink hover:bg-ink/5",
   publish: "bg-emerald-700 text-white hover:bg-emerald-800",
@@ -27,7 +39,7 @@ export type BtnVariant = keyof typeof btn;
 
 export function btnClass(variant: BtnVariant = "primary", className?: string) {
   return cn(
-    "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-55",
+    "inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-55",
     btn[variant],
     className,
   );

@@ -76,7 +76,7 @@ export function ListToolbar({ base, params, total }: { base: string; params: Lis
           <option value="created">{t.common.sortCreated}</option>
           <option value="title">{t.common.sortTitle}</option>
         </select>
-        <button type="submit" className="min-h-10 rounded-lg bg-forest px-4 text-sm font-semibold text-bone hover:bg-moss">
+        <button type="submit" className="min-h-10 rounded-full bg-ink px-4 text-sm font-semibold text-bone hover:bg-deep-teal">
           {t.common.search}
         </button>
       </form>

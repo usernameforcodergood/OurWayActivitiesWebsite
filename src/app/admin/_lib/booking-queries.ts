@@ -319,6 +319,25 @@ export async function getSectionCounts() {
   return { pendingBookings: pending.count ?? 0, newInquiries: fresh.count ?? 0 };
 }
 
+export type NavCounts = { bookings: number; privateRequests: number; messages: number };
+
+/** Sidebar badges: everything that still waits for a first reply. */
+export async function getNavCounts(): Promise<NavCounts> {
+  const db = await createSupabaseServerClient();
+  const head = { count: "exact" as const, head: true };
+  const [pending, fresh, priv, msgs] = await Promise.all([
+    db.from("bookings").select("id", head).eq("kind", "booking").eq("status", "pending"),
+    db.from("bookings").select("id", head).eq("kind", "interest").eq("status", "new"),
+    db.from("private_requests").select("id", head).eq("status", "new"),
+    db.from("contact_messages").select("id", head).eq("status", "new"),
+  ]);
+  return {
+    bookings: (pending.count ?? 0) + (fresh.count ?? 0),
+    privateRequests: priv.count ?? 0,
+    messages: msgs.count ?? 0,
+  };
+}
+
 /** Count of inquiries matching a payment filter (to point to them from the bookings view). */
 export async function countInquiryPayments(payment: PaymentFilter) {
   const db = await createSupabaseServerClient();

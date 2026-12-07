@@ -29,7 +29,7 @@ export function PasswordForm() {
       <Field id="confirm" label={t.settings.confirmPassword} error={error}>
         <input id="confirm" name="confirm" type="password" autoComplete="new-password" minLength={12} required className="admin-input" aria-invalid={Boolean(error) || undefined} />
       </Field>
-      <button type="submit" disabled={pending} className="min-h-10 rounded-lg bg-forest px-4 text-sm font-semibold text-bone hover:bg-moss disabled:opacity-60">
+      <button type="submit" disabled={pending} className="min-h-10 rounded-full bg-ink px-4 text-sm font-semibold text-bone hover:bg-deep-teal disabled:opacity-60">
         {pending ? t.common.saving : t.settings.changePassword}
       </button>
     </form>

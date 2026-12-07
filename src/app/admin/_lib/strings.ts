@@ -20,6 +20,25 @@ export const t = {
     viewSite: "Προβολή ιστοσελίδας",
     menu: "Μενού",
     closeMenu: "Κλείσιμο μενού",
+    panel: "Πίνακας διαχείρισης",
+    role: "Διαχειριστής",
+    /** Small caps labels; written in capitals because Greek capitals drop the accents. */
+    groups: {
+      overview: "ΕΠΙΣΚΟΠΗΣΗ",
+      bookings: "ΚΡΑΤΗΣΕΙΣ",
+      content: "ΠΕΡΙΕΧΟΜΕΝΟ",
+      system: "ΣΥΣΤΗΜΑ",
+    },
+    /** Sidebar badge: "{count} need a reply" (screen readers). */
+    badge: "{count} σε αναμονή",
+  },
+  palette: {
+    open: "Αναζήτηση σελίδων και ενεργειών",
+    placeholder: "Αναζήτηση σελίδων και ενεργειών…",
+    pages: "Σελίδες",
+    actions: "Ενέργειες",
+    empty: "Δεν βρέθηκε τίποτα.",
+    hint: "↑↓ για επιλογή · Enter για άνοιγμα · Esc για κλείσιμο",
   },
   login: {
     title: "Σύνδεση διαχειριστή",
@@ -115,6 +134,10 @@ export const t = {
     addDeparture: "Προσθήκη αναχώρησης",
     viewPending: "Αιτήματα σε αναμονή",
     managePublished: "Δημοσιευμένες εκδρομές",
+    morning: "Καλημέρα",
+    evening: "Καλησπέρα",
+    summary: "Ό,τι συμβαίνει στην OurWay, με μια ματιά.",
+    needsAction: "Θέλει ενέργεια",
   },
   calendar: {
     title: "Ημερολόγιο εκδρομών",

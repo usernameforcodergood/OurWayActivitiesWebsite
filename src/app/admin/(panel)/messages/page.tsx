@@ -56,7 +56,7 @@ export default async function MessagesPage({ searchParams }: PageProps<"/admin/m
             </label>
             <input id="mq" name="q" type="search" defaultValue={p.q} placeholder={M.searchPlaceholder} className="admin-input pl-9" />
           </div>
-          <button type="submit" className="min-h-10 rounded-lg bg-forest px-4 text-sm font-semibold text-bone hover:bg-moss">
+          <button type="submit" className="min-h-10 rounded-full bg-ink px-4 text-sm font-semibold text-bone hover:bg-deep-teal">
             {t.bookings.filter}
           </button>
           {filtered && (
