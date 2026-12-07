@@ -27,7 +27,11 @@
       },
       "privacy": {
         "title": "Privacy policy",
-        "description": "How we handle the details you send us through the contact form."
+        "description": "How we handle the details you send us through the website's forms."
+      },
+      "terms": {
+        "title": "Terms and cancellation",
+        "description": "How bookings, payments, cancellations and safety work on OurWay trips."
       },
       "notFound": {
         "title": "Page not found",
@@ -448,8 +452,8 @@
   "privacy": {
     "eyebrow": "Legal",
     "title": "Privacy policy",
-    "draftNotice": "Interim text. The final privacy policy will be published after legal review.",
-    "updated": "Last updated: pending",
+    "draftNotice": "Interim text: the details in brackets will be completed before launch.",
+    "updated": "Last updated: 7 December 2026",
     "sections": [
       {
         "title": "Data controller",
@@ -465,11 +469,11 @@
       },
       {
         "title": "Where it is stored",
-        "body": "Booking requests and Tailor-Made requests are stored in a database that only OurWay administrators can access. Contact-form messages are not stored on the website; they are delivered by email to the team. To run the website we use the processors Vercel (hosting), Supabase (database) and Resend (email delivery). [Data location and safeguards for any transfers outside the EU to be confirmed.]"
+        "body": "Everything you send through the website's forms (contact messages, booking requests, registrations of interest and Tailor-Made requests) is stored in a database that only OurWay administrators can access; the team is also notified by email. To run the website we use the processors Netlify (hosting), Supabase (database, with servers in Ireland, inside the EU) and Resend (email delivery). Netlify and Resend are based in the United States and may process data outside the EU; when they do, the transfer relies on the safeguards of the GDPR (the EU–US Data Privacy Framework or the European Commission's standard contractual clauses)."
       },
       {
         "title": "How long we keep it",
-        "body": "[The retention period for requests will be set by OurWay.] You can always ask us to delete your data sooner."
+        "body": "Messages and requests that don't lead to a booking are deleted at the latest 24 months after our last contact. Details of confirmed bookings are kept for as long as tax law requires (normally 5 years from the end of the year of the booking) and then deleted. You can always ask us to delete your data sooner, unless the law requires us to keep it."
       },
       {
         "title": "Cookies and visitor statistics",
@@ -477,7 +481,7 @@
       },
       {
         "title": "Your rights",
-        "body": "You have the right to access, rectify, erase, restrict, port and object to the processing of your data. To exercise them, contact us through the contact page. You can also lodge a complaint with the Hellenic Data Protection Authority (www.dpa.gr)."
+        "body": "You have the right to access, rectify, erase, restrict, port and object to the processing of your data. To exercise them, email us or write to us through the contact page; we reply within one month. You can also lodge a complaint with the Hellenic Data Protection Authority (www.dpa.gr)."
       }
     ],
     "photoCredits": {
@@ -485,6 +489,105 @@
       "intro": "Some photographs on this website are used under a Creative Commons licence. We have only resized and cropped them.",
       "by": "Photo:"
     }
+  },
+  "terms": {
+    "eyebrow": "Legal",
+    "title": "Terms and cancellation policy",
+    "draftNotice": "Interim text: the details in brackets will be completed before launch.",
+    "updated": "Last updated: 7 December 2026",
+    "sections": [
+      {
+        "title": "Who we are",
+        "body": "OurWay excursions and experiences are organised by:",
+        "items": [
+          "Business name: [Legal name and legal form]",
+          "Address: [Registered address]",
+          "VAT number / tax office: [VAT number] / [tax office]",
+          "GEMI number: [if any]",
+          "GNTO special operating licence / MHTE: [number]",
+          "Contact: ourway.activities@gmail.com, +30 693 232 5160"
+        ]
+      },
+      {
+        "title": "What these terms cover",
+        "body": "These terms apply to every OurWay excursion, multi-day trip and Tailor-Made experience, whether you request it through the website or directly from us. When a trip is a \"package\" under Greek Law 4632/2019 (for example, when it includes an overnight stay plus transport or another service), we give you the standard information form before you book, and all the rights the law gives you apply in addition; where anything here differs, the law prevails. What each excursion's page says (programme, price, what is included, any specific cancellation policy) is part of our agreement.",
+        "items": []
+      },
+      {
+        "title": "How a booking works",
+        "body": "The form on the website sends a request, not a booking.",
+        "items": [
+          "We review the request, check availability and contact you.",
+          "A booking is valid only once we confirm it in writing (by email or message) and, where a deposit is required, once we have received it.",
+          "For Tailor-Made trips we send you an offer with a programme and price; the booking is made when you accept it and we confirm.",
+          "Only adults (18 and over) may send requests. Whoever books for a group is responsible for the participants' details and for telling them about these terms."
+        ]
+      },
+      {
+        "title": "Prices and payment",
+        "body": "Prices are in euros, per person, and include VAT. Only what the excursion page or our offer lists is included; everything else (for example meals and personal expenses) is not. There are no hidden charges.",
+        "items": [
+          "The website does not take payments. We tell you how to pay when we confirm your booking.",
+          "If an excursion requires a deposit, the amount is shown on its page. The balance is paid [when: e.g. on the day of the excursion / up to 7 days before].",
+          "We issue the legally required receipt or invoice for every payment."
+        ]
+      },
+      {
+        "title": "If you cancel",
+        "body": "Let us know in writing (email or message) as soon as you can. If the excursion page states its own cancellation policy, that applies; otherwise the following applies, depending on how long before departure you tell us:",
+        "items": [
+          "Day trips: up to 7 days before, we refund everything you have paid. From 6 to 3 days before, we refund 50%. Less than 72 hours before, or if you don't show up, nothing is refunded.",
+          "Multi-day trips and packages: up to 30 days before, we refund everything you have paid. From 29 to 15 days before, we refund 50%. Less than 15 days before, we refund only what we have not already paid to third parties on your behalf (for example accommodation).",
+          "You can transfer your place to another person who meets the excursion's requirements if you tell us at least 7 days before. Only any actual extra cost is charged.",
+          "If unavoidable and extraordinary circumstances at the destination significantly affect the trip (for example a natural disaster or a travel ban), you can cancel free of charge.",
+          "Because excursions take place on a specific date, the 14-day right of withdrawal for distance purchases does not apply. Everything above still does."
+        ]
+      },
+      {
+        "title": "If OurWay cancels or changes a trip",
+        "body": "Your safety comes before the programme.",
+        "items": [
+          "If the weather or conditions require it, the guide may change the route or programme to an equivalent option.",
+          "If we cancel (for safety reasons or because the minimum number of participants was not reached), you choose another date or a full refund, paid within 14 days.",
+          "For a minimum number of participants we tell you at least: 48 hours before for trips of up to 1 day, 7 days before for trips of 2 to 6 days, 20 days before for longer trips.",
+          "If we must change something essential before departure (for example the date or the price), we tell you straight away and you can cancel free of charge."
+        ]
+      },
+      {
+        "title": "Taking part safely",
+        "body": "Each excursion has its own difficulty level, shown on its page.",
+        "items": [
+          "Choose an excursion that suits your fitness and tell us in advance about any health issue, allergy or limitation that may matter.",
+          "Bring the equipment we recommend and follow the guide's instructions.",
+          "The guide may exclude from the activity anyone who puts themselves or the group at risk (for example unsuitable equipment or intoxication). In that case nothing is refunded."
+        ]
+      },
+      {
+        "title": "Minors",
+        "body": "Minors take part only with the consent of a parent or guardian and, unless we agree otherwise in writing, accompanied by an adult responsible for them. Some excursions have a minimum age, shown on their page.",
+        "items": []
+      },
+      {
+        "title": "Insurance",
+        "body": "OurWay holds the professional liability insurance required by law ([insurer, policy number]). It does not cover accidents caused by your own negligence or your personal belongings, so we also recommend personal travel or accident insurance.",
+        "items": []
+      },
+      {
+        "title": "Liability",
+        "body": "We are responsible for performing the services we agreed, as the law provides. We are not responsible for damage caused by your own actions or by not following instructions, by third parties unconnected with the trip, or by unavoidable and extraordinary circumstances. Nothing in these terms limits your statutory rights as a consumer.",
+        "items": []
+      },
+      {
+        "title": "Complaints",
+        "body": "If something goes wrong during a trip, tell the guide straight away so we can put it right on the spot. For any complaint, write to ourway.activities@gmail.com; we reply within 14 days. If we can't resolve it, you can contact the Hellenic Consumer Ombudsman (www.synigoroskatanaloti.gr) or the General Secretariat for Commerce and Consumer Protection (tel. 1520).",
+        "items": []
+      },
+      {
+        "title": "Governing law",
+        "body": "These terms are governed by Greek law. As a consumer you can always also bring a claim before the courts where you live. Each booking is governed by the terms in force when it was confirmed.",
+        "items": []
+      }
+    ]
   },
   "footer": {
     "tagline": "Experience the place, not just the view.",
@@ -496,6 +599,7 @@
     "social": "Social",
     "comingSoon": "coming soon",
     "privacy": "Privacy policy",
+    "terms": "Terms",
     "rights": "All rights reserved.",
     "language": "Language",
     "backToTop": "Back to top",

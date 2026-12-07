@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     routes.tailorMade,
     routes.contact,
     routes.privacy,
+    routes.terms,
   ].map((path) => ({ path, langs: locales, priority: path === "" ? 1 : 0.7 }));
 
   // Published content, listed only in the languages it is complete in.

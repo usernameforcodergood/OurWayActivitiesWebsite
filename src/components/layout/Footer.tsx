@@ -116,6 +116,9 @@ export async function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
             <Link href={localePath(locale, routes.privacy)} className="inline-flex min-h-10 items-center hover:text-bone">
               {f.privacy}
             </Link>
+            <Link href={localePath(locale, routes.terms)} className="inline-flex min-h-10 items-center hover:text-bone">
+              {f.terms}
+            </Link>
             <ConsentSettingsButton label={f.cookieSettings} className="inline-flex min-h-10 items-center hover:text-bone" />
             {/* Site credit: links to the developer's own website. */}
             <span className="inline-flex min-h-10 items-center gap-1">
