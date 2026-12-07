@@ -17,6 +17,19 @@ export const CLIENT_EVENTS = [
 ] as const;
 export type ClientEventName = (typeof CLIENT_EVENTS)[number];
 
+/**
+ * The only addresses whose visits are counted: the live site. Every other copy
+ * (Vercel, Netlify deploy previews, localhost) shares the same database but
+ * records nothing, so test browsing never mixes into the real statistics.
+ */
+export const ANALYTICS_HOSTS = ["ourway-activities.gr", "www.ourway-activities.gr"] as const;
+
+/** true for a hostname (port ignored) of the live site. */
+export function isAnalyticsHost(host: string | null | undefined): boolean {
+  const name = (host ?? "").trim().toLowerCase().replace(/:\d+$/, "");
+  return (ANALYTICS_HOSTS as readonly string[]).includes(name);
+}
+
 export const CHANNELS = ["direct", "organic", "social", "referral", "paid", "email", "unclassified"] as const;
 export type Channel = (typeof CHANNELS)[number];
 

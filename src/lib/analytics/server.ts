@@ -1,10 +1,19 @@
 import "server-only";
 import { getSubmissionSupabase } from "@/lib/supabase/server-secret";
-import { SESSION_HEADER, VISITOR_HEADER } from "./shared";
+import { SESSION_HEADER, VISITOR_HEADER, isAnalyticsHost } from "./shared";
 
 /** Analytics can be switched off with NEXT_PUBLIC_ANALYTICS_ENABLED=false. */
 export function analyticsEnabled(): boolean {
   return process.env.NEXT_PUBLIC_ANALYTICS_ENABLED !== "false";
+}
+
+/** The request reached the live site (not Vercel, a deploy preview or localhost). */
+export function isAnalyticsRequest(request: Request): boolean {
+  try {
+    return isAnalyticsHost(new URL(request.url).hostname);
+  } catch {
+    return false;
+  }
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -90,7 +99,7 @@ export async function recordBookingOutcome(
   request: Request,
   outcome: { ok: true; bookingId: string } | { ok: false; excursionId: string | null; reason: string },
 ): Promise<void> {
-  if (!analyticsEnabled() || isInternalRequest(request)) return;
+  if (!analyticsEnabled() || !isAnalyticsRequest(request) || isInternalRequest(request)) return;
   const ids = analyticsIdsFrom(request);
   if (!ids) return;
   const db = getSubmissionSupabase();

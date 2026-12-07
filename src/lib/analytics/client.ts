@@ -8,6 +8,9 @@
  *
  * Events are batched and sent with fetch(keepalive) after a short delay or
  * when the page is hidden, so tracking never blocks the page.
+ *
+ * Only the live site counts (ANALYTICS_HOSTS): on any other address the
+ * banner still works, but nothing is stored or sent.
  */
 import {
   CONSENT_KEY,
@@ -19,6 +22,7 @@ import {
   UTM_KEYS,
   VISITOR_HEADER,
   VISITOR_KEY,
+  isAnalyticsHost,
   type ClientEventName,
   type CollectEvent,
   type CollectPayload,
@@ -88,7 +92,13 @@ export function markInternalBrowser() {
 }
 
 function active(): boolean {
-  return enabled() && typeof window !== "undefined" && getConsent() === true && !isInternalBrowser();
+  return (
+    enabled() &&
+    typeof window !== "undefined" &&
+    isAnalyticsHost(location.hostname) &&
+    getConsent() === true &&
+    !isInternalBrowser()
+  );
 }
 
 export function setConsent(analytics: boolean) {

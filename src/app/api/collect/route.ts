@@ -4,13 +4,14 @@ import { getSubmissionSupabase } from "@/lib/supabase/server-secret";
 import { clientIp, rateLimited } from "@/lib/rate-limit";
 import { CLIENT_EVENTS, SCREENS, UTM_KEYS } from "@/lib/analytics/shared";
 import { classifyChannel, classifyDevice, referrerHost } from "@/lib/analytics/classify";
-import { analyticsEnabled, geoFromHeaders, isInternalRequest } from "@/lib/analytics/server";
+import { analyticsEnabled, geoFromHeaders, isAnalyticsRequest, isInternalRequest } from "@/lib/analytics/server";
 
 /**
  * Analytics ingestion for the consent-based first-party tracker.
  *
  * The browser only calls this after the visitor accepted analytics. Every
  * request is checked here before anything is stored:
+ *  - live site only (ourway-activities.gr; Vercel, previews and localhost are dropped);
  *  - same-origin only, size-capped, rate-limited per client;
  *  - known bots and signed-in (admin) browsers are dropped;
  *  - events must be from a fixed list and describe public pages only;
@@ -74,7 +75,7 @@ function sameOrigin(request: NextRequest): boolean {
 }
 
 export async function POST(request: NextRequest) {
-  if (!analyticsEnabled() || !sameOrigin(request) || isInternalRequest(request)) return done();
+  if (!analyticsEnabled() || !isAnalyticsRequest(request) || !sameOrigin(request) || isInternalRequest(request)) return done();
   const ua = userAgent(request);
   if (ua.isBot || /headless|lighthouse|pagespeed|crawler|spider|preview/i.test(ua.ua)) return done();
   if (rateLimited(`collect:${clientIp(request)}`, 90, 60_000)) return done();
