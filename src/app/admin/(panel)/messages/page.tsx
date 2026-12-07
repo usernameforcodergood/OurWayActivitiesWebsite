@@ -7,6 +7,7 @@ import { fmt, t } from "../../_lib/strings";
 import { MESSAGE_STATUSES, listMessages, parseMessageParams, type MessageListParams } from "../../_lib/message-queries";
 import { EmptyState, PageHeader, formatDate, formatDay } from "../../_components/ui";
 import { MessageStatusSelect } from "../../_components/MessageStatusSelect";
+import { DeleteRecordButton } from "../../_components/DeleteRecordButton";
 
 export const instant = false;
 export const metadata: Metadata = { title: t.messages.title };
@@ -81,6 +82,9 @@ export default async function MessagesPage({ searchParams }: PageProps<"/admin/m
                 <th scope="col" className="px-4 py-3 font-semibold">{M.message}</th>
                 <th scope="col" className="px-4 py-3 font-semibold">{M.status}</th>
                 <th scope="col" className="px-4 py-3 font-semibold">{M.submitted}</th>
+                <th scope="col" className="px-4 py-3">
+                  <span className="sr-only">{t.common.delete}</span>
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/8">
@@ -115,6 +119,9 @@ export default async function MessagesPage({ searchParams }: PageProps<"/admin/m
                     <MessageStatusSelect id={r.id} reference={r.reference} status={r.status} />
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-xs text-bark">{formatDate(r.created_at, true)}</td>
+                  <td className="px-4 py-3 text-right">
+                    <DeleteRecordButton target="message" id={r.id} reference={r.reference} variant="icon" />
+                  </td>
                 </tr>
               ))}
             </tbody>

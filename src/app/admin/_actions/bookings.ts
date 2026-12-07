@@ -288,6 +288,31 @@ export async function updateTailorMadeRequest(input: TailorMadeDetailsInput): Pr
   return { ok: true };
 }
 
+/**
+ * Permanently deletes a booking request or registration of interest with its
+ * history, notes and email log (cascade). Refused while it has a non-voided
+ * payment or refund: those records are kept for tax purposes (also enforced
+ * by the delete policy in migration 0017).
+ */
+export async function deleteBooking(id: string): Promise<ActionResult> {
+  await requireAdmin();
+  if (!uuid.safeParse(id).success) return { ok: false, error: "generic" };
+  const db = await createSupabaseServerClient();
+  const { count: paid } = await db
+    .from("booking_payments")
+    .select("id", { count: "exact", head: true })
+    .eq("booking_id", id)
+    .is("voided_at", null);
+  if (paid) return { ok: false, error: "hasPayments" };
+  const { error, count } = await db.from("bookings").delete({ count: "exact" }).eq("id", id);
+  if (error || !count) {
+    console.error("[admin] booking delete:", error?.code, error?.message);
+    return { ok: false, error: "generic" };
+  }
+  updateTag(TAGS.availability); // frees the places it held
+  return { ok: true };
+}
+
 /** Permanently deletes a request with its history, notes and email log (cascade). */
 export async function deleteTailorMadeRequest(id: string): Promise<ActionResult> {
   await requireAdmin();

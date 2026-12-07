@@ -20,3 +20,16 @@ export async function setMessageStatus(values: z.input<typeof input>): Promise<A
   }
   return { ok: true };
 }
+
+/** Permanently deletes a contact message (admin only; delete policy in migration 0017). */
+export async function deleteMessage(id: string): Promise<ActionResult> {
+  await requireAdmin();
+  if (!z.uuid().safeParse(id).success) return { ok: false, error: "generic" };
+  const db = await createSupabaseServerClient();
+  const { error, count } = await db.from("contact_messages").delete({ count: "exact" }).eq("id", id);
+  if (error || !count) {
+    console.error("[admin] message delete:", error?.code, error?.message);
+    return { ok: false, error: "generic" };
+  }
+  return { ok: true };
+}

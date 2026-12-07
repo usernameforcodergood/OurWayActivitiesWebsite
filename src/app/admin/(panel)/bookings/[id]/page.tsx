@@ -13,6 +13,7 @@ import type { BOOKING_STATUSES, InquiryStatus } from "@/lib/bookings/validation"
 type BookingOnlyStatus = (typeof BOOKING_STATUSES)[number];
 import { NotesPanel } from "../../../_components/NotesPanel";
 import { PaymentsPanel } from "../../../_components/PaymentsPanel";
+import { DeleteRecordButton } from "../../../_components/DeleteRecordButton";
 import { EmailCard, HistoryCard } from "../../../_components/RequestLog";
 import { BookingStatusBadge, Card, PageHeader, formatDate, formatEurAdmin, formatRun } from "../../../_components/ui";
 
@@ -157,6 +158,14 @@ export default async function BookingDetailPage({ params }: PageProps<"/admin/bo
           </Card>
 
           <EmailCard emails={emails} resendFor={b.id} />
+          <Card>
+            <DeleteRecordButton
+              target="booking"
+              id={b.id}
+              reference={b.reference}
+              redirectTo={b.kind === "interest" ? "/admin/bookings?section=inquiries" : `/admin/bookings?departure=${b.departure_id ?? ""}`}
+            />
+          </Card>
         </aside>
       </div>
     </>

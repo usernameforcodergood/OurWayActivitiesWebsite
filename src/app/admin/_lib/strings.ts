@@ -216,6 +216,16 @@ export const t = {
     cancelWarning: "{count} ενεργά αιτήματα αφορούν αυτή την αναχώρηση. Ενημερώστε τους πελάτες ακυρώνοντας τις κρατήσεις τους από την ενότητα «Κρατήσεις».",
     viewBookings: "Κρατήσεις",
   },
+  erase: {
+    deleteBooking: "Διαγραφή αιτήματος",
+    deleteMessage: "Διαγραφή μηνύματος",
+    deleteMessageLabel: "Διαγραφή μηνύματος {ref}",
+    title: "Οριστική διαγραφή;",
+    bookingBody: "Το αίτημα {ref} θα διαγραφεί οριστικά μαζί με το ιστορικό, τις σημειώσεις και το αρχείο email. Η ενέργεια δεν αναιρείται.",
+    messageBody: "Το μήνυμα {ref} θα διαγραφεί οριστικά. Η ενέργεια δεν αναιρείται.",
+    hint: "Διαγράψτε όταν ο ενδιαφερόμενος ζητήσει διαγραφή των στοιχείων του, όταν το αίτημα δεν κατέληξε σε κράτηση και έχουν περάσει 24 μήνες (πολιτική απορρήτου), ή για spam, δοκιμαστικά και διπλά αιτήματα.",
+    hasPayments: "Δεν διαγράφεται: έχει καταχωρημένες πληρωμές, που πρέπει να φυλαχτούν για φορολογικούς λόγους. Ακυρώστε πρώτα τις κινήσεις, αν καταχωρήθηκαν κατά λάθος.",
+  },
   messages: {
     title: "Μηνύματα επικοινωνίας",
     intro: "Μηνύματα από τη φόρμα της σελίδας Επικοινωνία. Αποθηκεύονται στη βάση, οπότε δεν χάνονται ακόμη κι όταν η αποστολή email είναι απενεργοποιημένη.",
@@ -463,7 +473,7 @@ export const t = {
     deleteRequest: "Διαγραφή αιτήματος",
     deleteTitle: "Οριστική διαγραφή αιτήματος;",
     deleteBody: "Το αίτημα {ref} θα διαγραφεί οριστικά μαζί με το ιστορικό, τις σημειώσεις και το αρχείο email. Η ενέργεια δεν αναιρείται.",
-    deleteHint: "Χρησιμοποιήστε τη διαγραφή μόνο για spam, δοκιμαστικά ή διπλά αιτήματα. Για αιτήματα που δεν προχωρούν, προτιμήστε την κατάσταση «Απορρίφθηκε».",
+    deleteHint: "Διαγράψτε όταν ο ενδιαφερόμενος ζητήσει διαγραφή των στοιχείων του, όταν το αίτημα δεν κατέληξε σε κράτηση και έχουν περάσει 24 μήνες (πολιτική απορρήτου), ή για spam, δοκιμαστικά και διπλά αιτήματα.",
     legacy: "Παλαιότερα πεδία",
     fieldErrors: {
       required: "Υποχρεωτικό πεδίο.",
@@ -846,7 +856,7 @@ export const t = {
 /** Maps a validation / action error code to a Greek message. */
 export function errorMessage(code: string | undefined): string | undefined {
   if (!code) return undefined;
-  const pools: Array<Record<string, unknown>> = [t.journeys, t.excursions, t.announcements, t.settings, t.departures, t.bookings, t.payments];
+  const pools: Array<Record<string, unknown>> = [t.journeys, t.excursions, t.announcements, t.settings, t.departures, t.bookings, t.payments, t.erase];
   for (const pool of pools) {
     const v = pool[code];
     if (typeof v === "string") return v;
