@@ -13,7 +13,7 @@ import { Field, Toggle } from "./Field";
 import { LangTabs, type Lang } from "./LangTabs";
 import { GalleryPicker, SingleImagePicker } from "./MediaPicker";
 import { ConfirmDialog } from "./ConfirmDialog";
-import { RichTextEditor } from "./RichTextEditor";
+import { RichTextEditor } from "./LazyRichTextEditor";
 import { Btn, Card, StatusBadge, formatDate } from "./ui";
 
 const LOCALIZED = [

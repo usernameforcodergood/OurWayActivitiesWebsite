@@ -12,7 +12,7 @@ import { useToast } from "./Toast";
 import { Field, Toggle } from "./Field";
 import { LangTabs, type Lang } from "./LangTabs";
 import { GalleryPicker } from "./MediaPicker";
-import { RichTextEditor } from "./RichTextEditor";
+import { RichTextEditor } from "./LazyRichTextEditor";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { Btn, Card, StatusBadge, formatDate, formatRun } from "./ui";
 
