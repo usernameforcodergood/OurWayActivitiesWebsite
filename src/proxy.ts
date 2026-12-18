@@ -2,6 +2,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { COMING_SOON_ROUTE, isComingSoonMode } from "@/lib/coming-soon";
+import { PRODUCTION_HOSTS } from "@/lib/site";
+
+/** The request's host name (no port), as the visitor typed it. */
+function isProductionHost(request: NextRequest): boolean {
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? request.nextUrl.host).split(",")[0].trim();
+  return PRODUCTION_HOSTS.includes(host.replace(/:\d+$/, "").toLowerCase());
+}
 
 /**
  * Runs only on /admin and preview routes. Refreshes the Supabase session
@@ -25,7 +32,11 @@ function comingSoonGate(request: NextRequest) {
 
   if (!isComingSoonMode()) {
     // The internal route is not a public page once the site is launched.
-    return isComingSoonRoute ? NextResponse.redirect(new URL(`/${defaultLocale}`, request.url)) : NextResponse.next();
+    if (isComingSoonRoute) return NextResponse.redirect(new URL(`/${defaultLocale}`, request.url));
+    const response = NextResponse.next();
+    // Test copies (Vercel, Netlify previews, *.netlify.app) must never be indexed.
+    if (!isProductionHost(request)) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
   }
 
   const first = pathname.split("/")[isComingSoonRoute ? 2 : 1] ?? "";

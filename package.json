@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "admin:recovery-key": "node scripts/admin-recovery-key.mjs",
     "smoke": "node scripts/smoke-live.mjs",
+    "seo:check": "node scripts/seo-check.mjs",
     "email:test": "node scripts/send-test-emails.mjs"
   },
   "dependencies": {

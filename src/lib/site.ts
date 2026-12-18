@@ -8,6 +8,25 @@ function resolveSiteUrl(): string {
   return "http://localhost:3000";
 }
 
+/**
+ * The only host search engines may index. Any other host that serves this
+ * code (the Vercel test copy, Netlify deploy previews and *.netlify.app,
+ * localhost) gets "X-Robots-Tag: noindex" from src/proxy.ts, so a test copy
+ * can never compete with the real site in Google.
+ */
+export const PRODUCTION_HOSTS: readonly string[] = ["ourway-activities.gr", "www.ourway-activities.gr"];
+
+/**
+ * True for a production build: not a Vercel build (Vercel is the test site
+ * only) and not a Netlify deploy preview or branch deploy (Netlify sets
+ * CONTEXT while building). Read at build time, e.g. by robots.txt.
+ */
+export function isProductionBuild(): boolean {
+  if (process.env.VERCEL === "1") return false;
+  const context = process.env.CONTEXT;
+  return !context || context === "production";
+}
+
 type SiteConfig = {
   name: string;
   url: string;
