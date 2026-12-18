@@ -48,3 +48,6 @@ next-env.d.ts
 
 # Netlify CLI
 .netlify
+
+# graphify code map (generated locally)
+/graphify-out/
