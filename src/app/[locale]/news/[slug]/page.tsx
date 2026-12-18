@@ -4,6 +4,7 @@ import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localePath, routes } from "@/i18n/routes";
 import { buildMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd, JsonLdScript } from "@/lib/jsonld";
 import { getActiveAnnouncement, getActiveAnnouncements } from "@/lib/cms/public";
 import { AnnouncementView } from "@/components/news/AnnouncementView";
 
@@ -42,5 +43,15 @@ export default async function AnnouncementPage({ params }: PageProps<"/[locale]/
   if (!item) notFound();
   if (!item.locales.includes(locale)) redirect(localePath(locale, routes.news));
   const t = await getDictionary(locale);
-  return <AnnouncementView item={item} locale={locale} t={t} />;
+  const crumbs = breadcrumbJsonLd(locale, [
+    { name: t.nav.home, path: routes.home },
+    { name: t.meta.pages.news.title, path: routes.news },
+    { name: item.title, path: `${routes.news}/${slug}` },
+  ]);
+  return (
+    <>
+      <JsonLdScript data={crumbs} />
+      <AnnouncementView item={item} locale={locale} t={t} />
+    </>
+  );
 }

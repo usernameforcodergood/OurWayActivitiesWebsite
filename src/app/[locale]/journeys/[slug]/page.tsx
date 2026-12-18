@@ -6,6 +6,7 @@ import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localePath, routes } from "@/i18n/routes";
 import { buildMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd, JsonLdScript } from "@/lib/jsonld";
 import { formatDayRange } from "@/lib/bookings/format";
 import { getPublishedJourney, getPublishedJourneySlugs } from "@/lib/cms/journeys";
 import { PageHero } from "@/components/ui/PageHero";
@@ -54,8 +55,15 @@ export default async function JourneyPage({ params }: PageProps<"/[locale]/journ
   const j = t.journeys;
   const photos = journey.gallery.length ? journey.gallery : journey.cover ? [journey.cover] : [];
 
+  const crumbs = breadcrumbJsonLd(locale, [
+    { name: t.nav.home, path: routes.home },
+    { name: t.meta.pages.journeys.title, path: routes.journeys },
+    { name: journey.title, path: `${routes.journeys}/${slug}` },
+  ]);
+
   return (
     <>
+      <JsonLdScript data={crumbs} />
       <PageHero locale={locale} eyebrow={j.label} title={journey.title} lead={journey.summary} image={journey.cover} />
 
       <article className="bg-ink pb-[var(--section-y)] pt-16 text-bone md:pt-24">

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { buildMetadata } from "@/lib/metadata";
-import { siteConfig } from "@/lib/site";
+import { JsonLdScript, organizationJsonLd } from "@/lib/jsonld";
 import { Hero } from "@/components/sections/Hero";
 import { BrandPhilosophy } from "@/components/sections/BrandPhilosophy";
 import { StorySection } from "@/components/sections/StorySection";
@@ -61,17 +61,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     if (shown[key]) n++;
   }
 
-  // Only facts that are confirmed: the name and the website.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteConfig.url,
-  };
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {/* Only confirmed facts (src/lib/site.ts): name, website, logo, public contact, social profiles. */}
+      <JsonLdScript data={organizationJsonLd(locale)} />
       {/* 1. Hero */}
       <Hero locale={locale} t={t.home.hero} />
       {/* 2. Who we are */}

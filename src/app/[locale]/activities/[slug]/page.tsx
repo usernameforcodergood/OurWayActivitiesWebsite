@@ -4,6 +4,7 @@ import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localePath, routes } from "@/i18n/routes";
 import { buildMetadata } from "@/lib/metadata";
+import { breadcrumbJsonLd, JsonLdScript } from "@/lib/jsonld";
 import { getPublishedExcursion, getPublishedExcursionSlugs } from "@/lib/cms/public";
 import { ExcursionView } from "@/components/activities/ExcursionView";
 
@@ -46,5 +47,15 @@ export default async function ExcursionPage({ params }: PageProps<"/[locale]/act
   // of showing an incomplete page.
   if (!excursion.locales.includes(locale)) redirect(localePath(locale, routes.activities));
   const t = await getDictionary(locale);
-  return <ExcursionView excursion={excursion} locale={locale} t={t} />;
+  const crumbs = breadcrumbJsonLd(locale, [
+    { name: t.nav.home, path: routes.home },
+    { name: t.meta.pages.activities.title, path: routes.activities },
+    { name: excursion.title, path: `${routes.activities}/${slug}` },
+  ]);
+  return (
+    <>
+      <JsonLdScript data={crumbs} />
+      <ExcursionView excursion={excursion} locale={locale} t={t} />
+    </>
+  );
 }
