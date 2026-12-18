@@ -173,7 +173,24 @@ Expected effect of A1 and A2 (**estimate**): two fewer serial round trips per ad
 
 Vercel is somewhat faster in these samples, but both are slow for the same reason: the functions are in the US and the database is in Ireland. Moving production to Vercel would mean a Pro plan (OurWay is a business) and still leave functions in `iad1` until the region is changed. Check exact current prices on each pricing page before deciding.
 
-**Recommendation: C, optimise first, then benchmark again.**
+### 7.1 Dublin experiment (done 2026-12-18)
+
+The same working tree (`b701b94` plus two uncommitted one-line copy edits from another session, identical in both runs) was deployed twice to the Vercel test project: once with the default region and once with `vercel.json` → `"regions": ["dub1"]`. `X-Vercel-Id` confirmed `fra1::iad1::…` and then `fra1::dub1::…`. 15 runs per URL, median, from the developer's PC. **Measured:**
+
+| URL | DB round trips | Washington `iad1` | Dublin `dub1` | Change |
+|---|---|---|---|---|
+| `/api/availability/:id` | 1 | **433 ms** (cold 1251) | **308 ms** (cold 500); repeat run **268 ms** (cold 535) | **−125 to −165 ms per DB round trip, cold start −60 %** |
+| `/admin/login` | 0 | 218 ms (cold 903) | 205 ms (cold 593) | ≈ same, as expected |
+| `/admin` (signed-out redirect) | 0 | 197 ms | 194 ms | ≈ same |
+| `/el/gallery` (prerendered) | 0 | 207 ms (cold 759) | 205 ms (cold 359) | ≈ same |
+
+Each Supabase round trip costs about 125–165 ms less when the function sits next to the database. A signed-in admin page makes several serial round trips: auth (now one), then the page's own queries (one to three). The **estimate** is about 0.3–0.6 s saved per admin page. Netlify's US default region should behave like `iad1`.
+
+`vercel.json` stays in the repo, so the test copy keeps running in Dublin. Netlify ignores the file.
+
+`npm run seo:check -- https://our-way-activities-website.vercel.app test` → **21/21 PASS** (every page `noindex`, no sitemap advertised).
+
+**Recommendation: C, optimise first, then benchmark again.** The Dublin result confirms that co-location is the fix. Next decision: **Netlify Pro with functions in `dub`** (no migration) or Vercel Pro with `dub1`.
 1. Free, fair experiment: set the **Vercel test project's function region to `dub1`** (Settings → Functions), redeploy this branch there, and re-run the TTFB runs (method below). That shows what co-location buys, with no production risk.
 2. If the gain is large (expected: hundreds of ms per admin page, **hypothesis**), the cheapest production path is **Netlify Pro with functions in `dub`**: no migration, same deploy flow. Moving to Vercel Pro with `dub1` is the alternative. Decide on cost and comfort, not on the framework's author.
 3. Do not migrate hosting in this task.
