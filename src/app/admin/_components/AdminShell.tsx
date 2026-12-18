@@ -18,6 +18,8 @@ import { NAV_GROUPS, initials, isActive, type NavCounts } from "./nav";
  * navigation and whenever the tab comes back into view (layouts don't re-render
  * on navigation). A router.refresh() brings new layout values, which win.
  */
+const NAV_COUNTS_MIN_INTERVAL_MS = 15_000;
+
 function useNavCounts(initial: NavCounts): NavCounts {
   const pathname = usePathname();
   const [counts, setCounts] = useState(initial);
@@ -28,17 +30,26 @@ function useNavCounts(initial: NavCounts): NavCounts {
   }
 
   const first = useRef(true);
+  const lastLoad = useRef(0);
   useEffect(() => {
     const ctrl = new AbortController();
-    const load = () =>
-      fetch("/admin/nav-counts", { cache: "no-store", signal: ctrl.signal })
+    const load = () => {
+      // Quick clicks through the menu share one refresh (each costs an auth
+      // check plus four counts). Own changes still show at once: their
+      // router.refresh() brings new layout values.
+      if (Date.now() - lastLoad.current < NAV_COUNTS_MIN_INTERVAL_MS) return;
+      lastLoad.current = Date.now();
+      return fetch("/admin/nav-counts", { cache: "no-store", signal: ctrl.signal })
         .then((r) => (r.ok ? r.json() : null))
         .then((d: NavCounts | null) => {
           if (d && typeof d.bookings === "number") setCounts(d);
         })
         .catch(() => {});
-    if (first.current) first.current = false;
-    else load();
+    };
+    if (first.current) {
+      first.current = false;
+      lastLoad.current = Date.now(); // the layout just delivered fresh counts
+    } else load();
     const onVisible = () => document.visibilityState === "visible" && load();
     document.addEventListener("visibilitychange", onVisible);
     return () => {

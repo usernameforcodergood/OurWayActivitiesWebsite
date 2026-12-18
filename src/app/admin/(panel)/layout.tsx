@@ -7,8 +7,12 @@ export const instant = false;
 
 /** Every page in this group is admin-only; checked on the server. */
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
-  const admin = await requireAdmin();
-  const counts = await getNavCounts().catch(() => ({ bookings: 0, privateRequests: 0, messages: 0 }));
+  // In parallel: the counts are protected by RLS (a non-admin gets nothing)
+  // and are thrown away if requireAdmin() redirects.
+  const [admin, counts] = await Promise.all([
+    requireAdmin(),
+    getNavCounts().catch(() => ({ bookings: 0, privateRequests: 0, messages: 0 })),
+  ]);
   return (
     <ToastProvider>
       <AdminShell email={admin.email} counts={counts}>
